@@ -2260,16 +2260,26 @@
             showToast('Subjek dipadam.', 'info');
         }
         function renderClassesTab() {
+            const targets = appState.settings?.blockTargets || getInitialData().settings.blockTargets;
             document.getElementById('classes-grid').innerHTML = appState.classes.map(c => {
                 const ct = appState.teachers.find(t => t.id === c.classTeacherId);
                 const totalW = (c.allocations || []).reduce((sum, a) => sum + Number(a.periods || 0), 0);
+                const cfg = targets[c.level] || { required: 44, pkPerWeek: 0 };
+                // Kira slot tetap (PER = 1, 1M1S = 2 & KOKO = 2 bagi Tahap 2)
+                const fixedSlots = c.level === 'tahap2' ? 5 : 1;
+                const targetPdP = Math.max(0, Math.round(Number(cfg.required || 0) - Number(cfg.pkPerWeek || 0) - fixedSlots));
+                const diff = totalW - targetPdP;
+                const badgeCls = diff === 0
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : (diff > 0 ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-rose-50 text-rose-800 border-rose-200');
+                const diffLabel = diff === 0 ? '✓ Tepat' : (diff > 0 ? `+${diff} lebih` : `${diff} kurang`);
                 return `<div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between gap-3 text-xs">
                     <div>
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <div class="font-extrabold text-slate-900 text-sm">${c.name}</div>
-                            <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full">${totalW} Waktu</span>
+                            <span class="${badgeCls} border text-[10px] font-extrabold px-2 py-0.5 rounded-full">${totalW} / ${targetPdP}w (${diffLabel})</span>
                         </div>
-                        <div class="text-slate-500 mt-1">Guru Kelas: <strong>${ct ? ct.shortName : '-'}</strong></div>
+                        <div class="text-slate-500 mt-1">Guru Kelas: <strong>${ct ? ct.shortName : '-'}</strong> • Slot Tetap: ${fixedSlots}w</div>
                         <div class="flex flex-wrap gap-1 mt-2">
                             ${(c.allocations || []).map(al => {
                                 const sub = appState.subjects.find(s => s.id === al.subjectId);
