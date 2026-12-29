@@ -25,6 +25,10 @@
             body { background: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .no-print { display: none !important; }
             .print-area { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
+            body.bulk-printing > *:not(#bulk-print-container) { display: none !important; }
+            body.bulk-printing #bulk-print-container { display: block !important; width: 100% !important; visibility: visible !important; padding: 0 !important; margin: 0 !important; }
+            .bulk-page { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; margin-bottom: 0; }
+            .bulk-page:last-child { page-break-after: auto; break-after: auto; }
         }
         .cell-hover:hover {
             filter: brightness(0.96);
@@ -137,6 +141,9 @@
                     <button onclick="openValidatorModal()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i><span>Semak Konflik</span></button>
                     <button onclick="runSmartGenerator()" class="admin-only-btn hidden inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"><i data-lucide="wand-2" class="w-4 h-4"></i><span>Jana Automatik</span></button>
                     <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"><i data-lucide="printer" class="w-4 h-4"></i><span>Cetak Jadual</span></button>
+                    <button onclick="printBulkTimetable('class')" class="inline-flex items-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"><i data-lucide="layers" class="w-4 h-4"></i><span>Cetak Semua Kelas</span></button>
+                    <button onclick="printBulkTimetable('teacher')" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"><i data-lucide="users" class="w-4 h-4"></i><span>Cetak Semua Guru</span></button>
+                    <button onclick="printBulkTimetable('both')" class="inline-flex items-center gap-1.5 bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"><i data-lucide="file-text" class="w-4 h-4"></i><span>PDF Semua (Kelas &amp; Guru)</span></button>
                 </div>
             </div>
 
@@ -491,10 +498,11 @@
     <div id="cell-edit-modal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 id="cell-modal-title" class="font-extrabold text-slate-900 text-base">Sunting Slot Jadual</h3>
+            <div id="cell-conflict-warning" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-[11px] font-bold"></div>
             <div class="space-y-3 text-xs">
                 <div><label class="font-bold block mb-1">Mata Pelajaran</label><select id="cell-subject-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-bold"></select></div>
-                <div><label class="font-bold block mb-1">Guru Utama</label><select id="cell-teacher-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-bold"></select></div>
-                <div><label class="font-bold block mb-1">Guru Kedua (Pilihan)</label><select id="cell-teacher2-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-bold"></select></div>
+                <div><label class="font-bold block mb-1">Guru Utama</label><select id="cell-teacher-select" onchange="checkLiveCellConflict()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-bold"></select></div>
+                <div><label class="font-bold block mb-1">Guru Kedua (Pilihan)</label><select id="cell-teacher2-select" onchange="checkLiveCellConflict()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 font-bold"></select></div>
             </div>
             <div class="flex items-center justify-between pt-2">
                 <div class="flex gap-1.5">
@@ -668,6 +676,7 @@
     </div>
 
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+    <div id="bulk-print-container" class="hidden bg-white p-2"></div>
 
     <script>
         const STORAGE_KEY = 'SKEDULPROBP_JBA0010_2027_V4';
@@ -1563,13 +1572,44 @@
             document.getElementById('cell-teacher2-select').innerHTML = `<option value="">-- Tiada --</option>` + appState.teachers.map(t => `<option value="${t.id}">${t.shortName}</option>`).join('');
             if (cell?.subjectId) document.getElementById('cell-subject-select').value = cell.subjectId;
             if (cell?.teacherId) document.getElementById('cell-teacher-select').value = cell.teacherId;
+            if (cell?.teacher2Id) document.getElementById('cell-teacher2-select').value = cell.teacher2Id;
             const lockBtn = document.getElementById('cell-timeoff-btn');
             if (lockBtn) {
                 if (cell?.locked || cell?.timeOff) lockBtn.textContent = '🔓 Buka Kunci';
                 else if (cell && !cell.fixed && cell.subjectId) lockBtn.textContent = '🔒 Kunci Slot Ini';
                 else lockBtn.textContent = '🔒 Set Time Off';
             }
+            checkLiveCellConflict();
             openModal('cell-edit-modal');
+        }
+
+        function checkLiveCellConflict() {
+            const warnEl = document.getElementById('cell-conflict-warning');
+            if (!warnEl || !editingCellContext) return;
+            const { clsId, day, slotIdx } = editingCellContext;
+            const teacherId = document.getElementById('cell-teacher-select')?.value || '';
+            const teacher2Id = document.getElementById('cell-teacher2-select')?.value || '';
+            const conflicts = [];
+            appState.classes.forEach(otherCls => {
+                if (otherCls.id === clsId) return;
+                const oc = appState.schedule?.[otherCls.id]?.[day]?.[slotIdx];
+                if (!oc || oc.fixed) return;
+                if (teacherId && (oc.teacherId === teacherId || oc.teacher2Id === teacherId)) {
+                    const tName = appState.teachers.find(t => t.id === teacherId)?.shortName || teacherId;
+                    conflicts.push(`${tName} sedang mengajar di kelas ${otherCls.name}`);
+                }
+                if (teacher2Id && (oc.teacherId === teacher2Id || oc.teacher2Id === teacher2Id)) {
+                    const tName = appState.teachers.find(t => t.id === teacher2Id)?.shortName || teacher2Id;
+                    conflicts.push(`${tName} sedang mengajar di kelas ${otherCls.name}`);
+                }
+            });
+            if (conflicts.length > 0) {
+                warnEl.innerHTML = `⚠ AMARAN PERTINDIHAN GURU:<br>${conflicts.join('<br>')}`;
+                warnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+                warnEl.innerHTML = '';
+            }
         }
 
         function saveEditedCell() {
@@ -1707,6 +1747,140 @@
         }
         function printReliefPDF() {
             window.print();
+        }
+        function printBulkTimetable(type = 'class') {
+            const container = document.getElementById('bulk-print-container');
+            if (!container || !appState) return;
+            const s = appState.settings || {};
+            const schoolSubtitle = `${s.schoolName || 'SK Seri Chantek'} (${s.schoolCode || 'JBA0010'}) • Tahun Persekolahan ${s.schoolYear || '2027'}`;
+            const pages = [];
+
+            const includeClasses = type === 'class' || type === 'both';
+            const includeTeachers = type === 'teacher' || type === 'both';
+
+            if (includeClasses) {
+                (appState.classes || []).forEach(cls => {
+                    const slots = getLevelTimeSlots(cls.level, 'ISNIN');
+                    let total = 0;
+                    let tbl = `<table class="w-full border-collapse text-center text-[11px]"><thead><tr class="bg-slate-100 border-b border-slate-300 text-[10px] font-extrabold text-slate-700"><th class="py-2 px-2 border border-slate-300 w-24">HARI</th>`;
+                    slots.forEach(sl => { tbl += `<th class="py-1.5 px-1 border border-slate-300 min-w-[68px]"><div>${sl.label}</div><div class="text-[8px] font-normal text-slate-500">${sl.time || ''}</div></th>`; });
+                    tbl += `</tr></thead><tbody>`;
+                    DAYS.forEach(day => {
+                        tbl += `<tr class="border-b border-slate-200"><td class="py-2.5 px-2 font-extrabold text-xs bg-slate-50 border border-slate-300">${day}</td>`;
+                        slots.forEach(meta => {
+                            if (meta.isPK) { tbl += `<td class="bg-pink-100 border border-slate-300 text-[9px] font-extrabold text-pink-950 p-1">PK (15m)</td>`; return; }
+                            if (meta.isRecess) { tbl += `<td class="bg-amber-100 border border-slate-300 text-[9px] font-extrabold text-amber-900">REHAT</td>`; return; }
+                            if (!isSlotActiveForClass(cls.level, day, meta.idx)) { tbl += `<td class="bg-slate-100 border border-slate-300 text-[9px] text-slate-400">BALIK</td>`; return; }
+                            const cell = appState.schedule?.[cls.id]?.[day]?.[meta.idx] || null;
+                            if (cell) total++;
+                            if (!cell) tbl += `<td class="border border-slate-300 p-1 text-slate-300">-</td>`;
+                            else if (cell.timeOff) tbl += `<td class="bg-slate-800 text-amber-300 border border-slate-300 p-1 text-[9px] font-extrabold">🔒 ${cell.label || 'TIME OFF'}</td>`;
+                            else if (cell.fixed) tbl += `<td class="${(cell.label === '1M1S' || cell.label === 'KOKO') ? 'bg-emerald-100 text-emerald-950' : 'bg-blue-100 text-blue-950'} border border-slate-300 p-1 font-extrabold text-[10px]">${cell.label}</td>`;
+                            else {
+                                const sub = appState.subjects.find(x => x.id === cell.subjectId);
+                                const t1 = appState.teachers.find(x => x.id === cell.teacherId);
+                                const pal = COLOR_PALETTE[sub?.color || 'blue'] || COLOR_PALETTE.blue;
+                                tbl += `<td class="${pal.bg} ${pal.text} border border-slate-300 p-1"><div class="font-extrabold text-[11px]">${sub?.code || '?'}</div><div class="text-[9px] font-semibold truncate">${t1?.shortName || '-'}</div></td>`;
+                            }
+                        });
+                        tbl += `</tr>`;
+                    });
+                    tbl += `</tbody></table>`;
+                    pages.push(`<div class="bulk-page border border-slate-300 rounded-xl overflow-hidden">
+                        <div class="bg-[#0b2447] text-white px-4 py-2.5 flex items-center justify-between">
+                            <div><h3 class="text-sm font-extrabold uppercase">JADUAL WAKTU KELAS: ${cls.name.toUpperCase()}</h3><p class="text-[11px] text-amber-300 font-semibold">${schoolSubtitle}</p></div>
+                            <span class="bg-white/15 text-white text-[11px] font-bold px-3 py-1 rounded-full">Jumlah Blok: ${total}</span>
+                        </div>${tbl}
+                    </div>`);
+                });
+            }
+
+            if (includeTeachers) {
+                const refSlots = getLevelTimeSlots('tahap2', 'ISNIN');
+                (appState.teachers || []).forEach(teacher => {
+                    let cnt = 0;
+                    let tbl = `<table class="w-full border-collapse text-center text-[11px]"><thead><tr class="bg-slate-100 border-b border-slate-300 text-[10px] font-extrabold text-slate-700"><th class="py-2 px-2 border border-slate-300 w-24">HARI</th>`;
+                    refSlots.forEach(sl => { tbl += `<th class="py-1.5 px-1 border border-slate-300 min-w-[68px]"><div>${sl.label}</div><div class="text-[8px] font-normal text-slate-500">${sl.time || ''}</div></th>`; });
+                    tbl += `</tr></thead><tbody>`;
+                    DAYS.forEach(day => {
+                        tbl += `<tr class="border-b border-slate-200"><td class="py-2.5 px-2 font-extrabold text-xs bg-slate-50 border border-slate-300">${day}</td>`;
+                        refSlots.forEach(sl => {
+                            if (sl.isRecess) { tbl += `<td class="bg-amber-50 border border-slate-300 text-[9px] font-bold text-amber-800">REHAT</td>`; return; }
+                            let found = null;
+                            appState.classes.forEach(cls => {
+                                const c = appState.schedule?.[cls.id]?.[day]?.[sl.idx];
+                                if (c && !c.fixed && (c.teacherId === teacher.id || c.teacher2Id === teacher.id)) {
+                                    found = { cls, sub: appState.subjects.find(x => x.id === c.subjectId) };
+                                }
+                            });
+                            if (found) {
+                                cnt++;
+                                const pal = COLOR_PALETTE[found.sub?.color || 'blue'] || COLOR_PALETTE.blue;
+                                tbl += `<td class="${pal.bg} ${pal.text} border border-slate-300 p-1"><div class="font-extrabold text-[11px]">${found.sub?.code || '-'}</div><div class="text-[9px] font-bold">${found.cls.name}</div></td>`;
+                            } else {
+                                tbl += `<td class="border border-slate-300 p-1 text-slate-300">-</td>`;
+                            }
+                        });
+                        tbl += `</tr>`;
+                    });
+                    tbl += `</tbody></table>`;
+                    pages.push(`<div class="bulk-page border border-slate-300 rounded-xl overflow-hidden">
+                        <div class="bg-[#0b2447] text-white px-4 py-2.5 flex items-center justify-between">
+                            <div><h3 class="text-sm font-extrabold uppercase">JADUAL WAKTU GURU: ${teacher.name}</h3><p class="text-[11px] text-amber-300 font-semibold">${schoolSubtitle}</p></div>
+                            <span class="bg-white/15 text-white text-[11px] font-bold px-3 py-1 rounded-full">Beban: ${cnt} / ${teacher.maxPeriods} Waktu</span>
+                        </div>${tbl}
+                    </div>`);
+                });
+            }
+
+            container.innerHTML = pages.join('');
+            const printHtml = `<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>Cetak PDF Jadual — ${s.schoolName || 'SK Seri Chantek'}</title>
+    <script src="https://cdn.tailwindcss.com"></scr` + `ipt>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 16px; }
+        .bulk-page { background: #fff; margin: 0 auto 16px; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+        .bulk-page:last-child { page-break-after: auto; break-after: auto; }
+        @media print {
+            @page { size: landscape; margin: 8mm; }
+            body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .no-print { display: none !important; }
+            .bulk-page { margin: 0 !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;background:#0b2447;color:#fff;padding:12px 16px;border-radius:12px;">
+        <div><strong>Pratonton Cetakan PDF (${pages.length} Muka Surat)</strong> — Pilih <em>Save as PDF</em> &amp; orientasi <em>Landscape</em></div>
+        <button onclick="window.print()" style="background:#f59e0b;color:#0f172a;font-weight:800;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">🖨️ Cetak / Simpan PDF</button>
+    </div>
+    ${pages.join('')}
+</body>
+</html>`;
+
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.open();
+                win.document.write(printHtml);
+                win.document.close();
+                win.focus();
+                setTimeout(() => { try { win.print(); } catch (e) {} }, 600);
+            } else {
+                // Sandaran jika pop-up disekat oleh pelayar
+                container.classList.remove('hidden');
+                document.body.classList.add('bulk-printing');
+                const cleanup = () => {
+                    document.body.classList.remove('bulk-printing');
+                    container.classList.add('hidden');
+                    container.innerHTML = '';
+                    window.removeEventListener('afterprint', cleanup);
+                };
+                window.addEventListener('afterprint', cleanup);
+                setTimeout(() => { window.print(); }, 250);
+            }
         }
         function onReliefDateChange(dateStr) {
             if (!dateStr) return;
