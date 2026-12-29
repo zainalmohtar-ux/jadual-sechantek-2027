@@ -88,7 +88,6 @@
                 <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn admin-only-nav hidden flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition"><i data-lucide="book-open" class="w-4 h-4"></i><span>Subjek</span></button>
                 <button onclick="switchTab('classes')" data-tab="classes" class="nav-btn admin-only-nav hidden flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>Kelas &amp; Agihan</span></button>
                 <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn admin-only-nav hidden flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition"><i data-lucide="settings" class="w-4 h-4"></i><span>Tetapan</span></button>
-                <button onclick="switchTab('manual')" data-tab="manual" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition"><i data-lucide="book-open-check" class="w-4 h-4"></i><span>Manual Pengguna</span></button>
             </nav>
         </div>
     </header>
@@ -750,24 +749,24 @@
                 { id: 's_bm', code: 'BM', name: 'Bahasa Melayu', color: 'blue', room: '', rule: '' },
                 { id: 's_bi', code: 'BI', name: 'Bahasa Inggeris', color: 'indigo', room: '', rule: '' },
                 { id: 's_mt', code: 'MT', name: 'Matematik', color: 'emerald', room: '', rule: '' },
-                { id: 's_sns', code: 'SNSADM', name: 'Sains / Alam & Manusia', color: 'cyan', room: 'Makmal Sains', rule: '' },
+                { id: 's_sns', code: 'SNSADM', name: 'Sains / Alam & Manusia', color: 'cyan', room: 'Makmal Sains', rule: '', stdT1: 3, stdT23: 3 },
                 { id: 's_piq', code: 'PIQ', name: 'Pendidikan Islam (Al-Quran)', color: 'amber', room: 'Surau / Bilik j-QAF', rule: '' },
                 { id: 's_piu', code: 'PIU', name: 'Pendidikan Islam (Ulum)', color: 'amber', room: '', rule: '' },
-                { id: 's_tas', code: 'TAS', name: 'Tasmik', color: 'orange', room: 'Surau / Bilik j-QAF', rule: '' },
+                { id: 's_tas', code: 'TAS', name: 'Tasmik', color: 'orange', room: 'Surau / Bilik j-QAF', rule: '', stdT1: 2, stdT23: 2 },
                 { id: 's_jw', code: 'JW', name: 'Jawi', color: 'amber', room: '', rule: '' },
-                { id: 's_bc', code: 'BC', name: 'Bahasa Cina', color: 'rose', room: '', rule: '' },
-                { id: 's_ba', code: 'BA', name: 'Bahasa Arab', color: 'orange', room: '', rule: '' },
-                { id: 's_psv', code: 'PSV', name: 'Pendidikan Seni Visual', color: 'purple', room: 'Bilik Muzik / PSV', rule: 'double_period' },
-                { id: 's_mz', code: 'MZ', name: 'Pendidikan Muzik', color: 'purple', room: 'Bilik Muzik / PSV', rule: '' },
-                { id: 's_pj', code: 'PJ', name: 'Pendidikan Jasmani', color: 'rose', room: 'Padang / Gelanggang', rule: 'before_recess' },
-                { id: 's_pk', code: 'PK', name: 'Pendidikan Kesihatan', color: 'rose', room: '', rule: '' },
+                { id: 's_bc', code: 'BC', name: 'Bahasa Cina', color: 'rose', room: '', rule: '', stdT1: 3, stdT23: 3 },
+                { id: 's_ba', code: 'BA', name: 'Bahasa Arab', color: 'orange', room: '', rule: '', stdT1: 3, stdT23: 3 },
+                { id: 's_psv', code: 'PSV', name: 'Pendidikan Seni Visual', color: 'purple', room: 'Bilik Muzik / PSV', rule: 'double_period', stdT23: 2 },
+                { id: 's_mz', code: 'MZ', name: 'Pendidikan Muzik', color: 'purple', room: 'Bilik Muzik / PSV', rule: '', stdT23: 1 },
+                { id: 's_pj', code: 'PJ', name: 'Pendidikan Jasmani', color: 'rose', room: 'Padang / Gelanggang', rule: 'before_recess', stdT1: 3, stdT23: 2 },
+                { id: 's_pk', code: 'PK', name: 'Pendidikan Kesihatan', color: 'rose', room: '', rule: '', stdT23: 1 },
                 { id: 's_sej', code: 'SEJ', name: 'Sejarah', color: 'indigo', room: '', rule: '' },
                 { id: 's_rbt', code: 'RBT', name: 'Reka Bentuk & Teknologi', color: 'cyan', room: 'Bengkel RBT', rule: 'double_period' }
             ];
 
             const classes = [
-                { id: 'c_1c', name: '1 Cerdik', level: 'tahun1', classTeacherId: 't_lea', allocations: [{ subjectId: 's_bm', teacherId: 't_zan', teacher2Id: '', periods: 12 }, { subjectId: 's_bi', teacherId: 't_lea', teacher2Id: '', periods: 8 }, { subjectId: 's_mt', teacherId: 't_azi', teacher2Id: '', periods: 7 }, { subjectId: 's_sns', teacherId: 't_ila', teacher2Id: 't_zan', periods: 4 }, { subjectId: 's_piq', teacherId: 't_sal', teacher2Id: 't_ct', periods: 2 }, { subjectId: 's_piu', teacherId: 't_sal', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_sal', teacher2Id: 't_ct', periods: 2 }, { subjectId: 's_jw', teacherId: 't_lea', teacher2Id: '', periods: 1 }, { subjectId: 's_ba', teacherId: 't_lea', teacher2Id: '', periods: 3 }, { subjectId: 's_pj', teacherId: 't_zan', teacher2Id: '', periods: 3 }] },
-                { id: 'c_1b', name: '1 Bijak', level: 'tahun1', classTeacherId: 't_nad', allocations: [{ subjectId: 's_bm', teacherId: 't_ira', teacher2Id: '', periods: 12 }, { subjectId: 's_bi', teacherId: 't_rul', teacher2Id: '', periods: 8 }, { subjectId: 's_mt', teacherId: 't_hth', teacher2Id: '', periods: 7 }, { subjectId: 's_sns', teacherId: 't_ila', teacher2Id: 't_zan', periods: 4 }, { subjectId: 's_piq', teacherId: 't_nad', teacher2Id: 't_har', periods: 2 }, { subjectId: 's_piu', teacherId: 't_nad', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_nad', teacher2Id: 't_har', periods: 2 }, { subjectId: 's_jw', teacherId: 't_nad', teacher2Id: '', periods: 1 }, { subjectId: 's_bc', teacherId: 't_hth', teacher2Id: '', periods: 3 }, { subjectId: 's_pj', teacherId: 't_hth', teacher2Id: '', periods: 3 }] },
+                { id: 'c_1c', name: '1 Cerdik', level: 'tahun1', classTeacherId: 't_lea', allocations: [{ subjectId: 's_bm', teacherId: 't_zan', teacher2Id: '', periods: 12 }, { subjectId: 's_bi', teacherId: 't_lea', teacher2Id: '', periods: 8 }, { subjectId: 's_mt', teacherId: 't_azi', teacher2Id: '', periods: 7 }, { subjectId: 's_sns', teacherId: 't_ila', teacher2Id: 't_zan', periods: 3 }, { subjectId: 's_piq', teacherId: 't_sal', teacher2Id: 't_ct', periods: 2 }, { subjectId: 's_piu', teacherId: 't_sal', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_sal', teacher2Id: 't_ct', periods: 2 }, { subjectId: 's_jw', teacherId: 't_lea', teacher2Id: '', periods: 2 }, { subjectId: 's_ba', teacherId: 't_lea', teacher2Id: '', periods: 3 }, { subjectId: 's_pj', teacherId: 't_zan', teacher2Id: '', periods: 3 }] },
+                { id: 'c_1b', name: '1 Bijak', level: 'tahun1', classTeacherId: 't_nad', allocations: [{ subjectId: 's_bm', teacherId: 't_ira', teacher2Id: '', periods: 12 }, { subjectId: 's_bi', teacherId: 't_rul', teacher2Id: '', periods: 8 }, { subjectId: 's_mt', teacherId: 't_hth', teacher2Id: '', periods: 7 }, { subjectId: 's_sns', teacherId: 't_ila', teacher2Id: 't_zan', periods: 3 }, { subjectId: 's_piq', teacherId: 't_nad', teacher2Id: 't_har', periods: 2 }, { subjectId: 's_piu', teacherId: 't_nad', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_nad', teacher2Id: 't_har', periods: 2 }, { subjectId: 's_jw', teacherId: 't_nad', teacher2Id: '', periods: 2 }, { subjectId: 's_bc', teacherId: 't_hth', teacher2Id: '', periods: 3 }, { subjectId: 's_pj', teacherId: 't_hth', teacher2Id: '', periods: 3 }] },
                 { id: 'c_2c', name: '2 Cerdik', level: 'tahap1', classTeacherId: 't_hth', allocations: [{ subjectId: 's_bm', teacherId: 't_ita', teacher2Id: '', periods: 10 }, { subjectId: 's_bi', teacherId: 't_muie', teacher2Id: '', periods: 9 }, { subjectId: 's_mt', teacherId: 't_nif', teacher2Id: '', periods: 6 }, { subjectId: 's_sns', teacherId: 't_hth', teacher2Id: '', periods: 3 }, { subjectId: 's_piq', teacherId: 't_har', teacher2Id: 't_nad', periods: 2 }, { subjectId: 's_piu', teacherId: 't_har', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_har', teacher2Id: 't_nad', periods: 2 }, { subjectId: 's_jw', teacherId: 't_har', teacher2Id: '', periods: 1 }, { subjectId: 's_ba', teacherId: 't_nad', teacher2Id: '', periods: 3 }, { subjectId: 's_psv', teacherId: 't_gb', teacher2Id: '', periods: 2 }, { subjectId: 's_mz', teacherId: 't_har', teacher2Id: '', periods: 1 }, { subjectId: 's_pj', teacherId: 't_hth', teacher2Id: '', periods: 2 }, { subjectId: 's_pk', teacherId: 't_hth', teacher2Id: '', periods: 1 }] },
                 { id: 'c_2b', name: '2 Bijak', level: 'tahap1', classTeacherId: 't_rul', allocations: [{ subjectId: 's_bm', teacherId: 't_bun', teacher2Id: '', periods: 10 }, { subjectId: 's_bi', teacherId: 't_rul', teacher2Id: '', periods: 9 }, { subjectId: 's_mt', teacherId: 't_razi', teacher2Id: '', periods: 6 }, { subjectId: 's_sns', teacherId: 't_ila', teacher2Id: '', periods: 3 }, { subjectId: 's_piq', teacherId: 't_naim', teacher2Id: 't_har', periods: 2 }, { subjectId: 's_piu', teacherId: 't_naim', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_har', teacher2Id: 't_naim', periods: 2 }, { subjectId: 's_jw', teacherId: 't_naim', teacher2Id: '', periods: 1 }, { subjectId: 's_ba', teacherId: 't_lea', teacher2Id: '', periods: 3 }, { subjectId: 's_psv', teacherId: 't_gb', teacher2Id: '', periods: 2 }, { subjectId: 's_mz', teacherId: 't_rul', teacher2Id: '', periods: 1 }, { subjectId: 's_pj', teacherId: 't_bun', teacher2Id: '', periods: 2 }, { subjectId: 's_pk', teacherId: 't_bun', teacher2Id: '', periods: 1 }] },
                 { id: 'c_3c', name: '3 Cerdik', level: 'tahap1', classTeacherId: 't_ct', allocations: [{ subjectId: 's_bm', teacherId: 't_gx', teacher2Id: '', periods: 10 }, { subjectId: 's_bi', teacherId: 't_man', teacher2Id: '', periods: 9 }, { subjectId: 's_mt', teacherId: 't_nif', teacher2Id: '', periods: 6 }, { subjectId: 's_sns', teacherId: 't_gx', teacher2Id: '', periods: 3 }, { subjectId: 's_piq', teacherId: 't_ct', teacher2Id: 't_sal', periods: 2 }, { subjectId: 's_piu', teacherId: 't_ct', teacher2Id: '', periods: 2 }, { subjectId: 's_tas', teacherId: 't_sal', teacher2Id: 't_ct', periods: 2 }, { subjectId: 's_jw', teacherId: 't_ct', teacher2Id: '', periods: 1 }, { subjectId: 's_ba', teacherId: 't_lea', teacher2Id: '', periods: 3 }, { subjectId: 's_psv', teacherId: 't_gx', teacher2Id: '', periods: 2 }, { subjectId: 's_mz', teacherId: 't_ct', teacher2Id: '', periods: 1 }, { subjectId: 's_pj', teacherId: 't_bun', teacher2Id: '', periods: 2 }, { subjectId: 's_pk', teacherId: 't_bun', teacher2Id: '', periods: 1 }] },
@@ -816,6 +815,30 @@
                     appState.settings.sessionCount = '1';
                     if (!appState.settings.blockTargets) appState.settings.blockTargets = init.settings.blockTargets;
                     if (!appState.reliefMonthlyLog) appState.reliefMonthlyLog = {};
+                    // Pastikan subjek SPI wajib bagi Tahun 1 & Tahun 2–3 sentiasa dikunci
+                    const spiLockMap = {
+                        s_sns: { stdT1: 3, stdT23: 3 },
+                        s_tas: { stdT1: 2, stdT23: 2 },
+                        s_ba:  { stdT1: 3, stdT23: 3 },
+                        s_bc:  { stdT1: 3, stdT23: 3 },
+                        s_psv: { stdT23: 2 },
+                        s_mz:  { stdT23: 1 },
+                        s_pj:  { stdT1: 3, stdT23: 2 },
+                        s_pk:  { stdT23: 1 }
+                    };
+                    Object.entries(spiLockMap).forEach(([sid, cfg]) => {
+                        const subObj = (appState.subjects || []).find(s => s.id === sid);
+                        if (subObj) {
+                            if (cfg.stdT1) subObj.stdT1 = cfg.stdT1;
+                            if (cfg.stdT23) subObj.stdT23 = cfg.stdT23;
+                        }
+                    });
+                    (appState.classes || []).forEach(cls => {
+                        if (cls.level === 'tahun1') {
+                            const snsAlloc = (cls.allocations || []).find(a => a.subjectId === 's_sns');
+                            if (snsAlloc) snsAlloc.periods = 3;
+                        }
+                    });
                 } else {
                     appState = getInitialData();
                 }
@@ -1091,13 +1114,44 @@
         function updateDashboardStats() {
             if (!appState) return;
             const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            const s = appState.settings || {};
             setText('stat-teachers', appState.teachers.length);
             setText('stat-classes', appState.classes.length);
             setText('stat-subjects', appState.subjects.length);
-            const s = appState.settings || {};
             setText('stat-recess-info', `Rehat T1: ${s.recessT1Start || '9:45'}–${s.recessT1End || '10:00'} • T2–6: ${s.recessT23Start || '10:00'}–${s.recessT23End || '10:30'}`);
             setText('quick-card-classes-sub', `${appState.classes.length} Kelas (Thn 1–6)`);
             setText('quick-card-teachers-sub', `${appState.teachers.length} Tenaga Pengajar`);
+
+            // Selaraskan label rasmi sekolah pada header, dashboard & banner jadual
+            setText('top-bar-school-text', `${s.schoolName || 'SK Seri Chantek'} (${s.schoolCode || 'JBA0010'}) • Sistem Pengurusan Jadual Waktu & Guru Ganti`);
+            setText('header-code-year-badge', `${s.schoolCode || 'JBA0010'} • ${s.schoolYear || '2027'}`);
+            setText('header-school-subtitle', `${s.schoolName || 'SK Seri Chantek'} • ${s.schoolAddress || 'Parit Sulong, Batu Pahat, Johor'}`);
+            setText('hero-school-badge', `SCHEDULIX • ${s.schoolCode || 'JBA0010'} • ${(s.schoolName || 'SK SERI CHANTEK').toUpperCase()} • TAHUN ${s.schoolYear || '2027'}`);
+            setText('hero-school-title', s.schoolName || 'SK Seri Chantek');
+            setText('timetable-banner-subtitle', `${s.schoolName || 'SK Seri Chantek'} (${s.schoolCode || 'JBA0010'}) • Tahun Persekolahan ${s.schoolYear || '2027'}`);
+
+            // Kira status Guru Ganti hari semasa
+            const reliefDay = document.getElementById('relief-day-select')?.value || 'ISNIN';
+            const absIds = (appState.absentTeachers || []).map(a => a.teacherId);
+            let totalSlots = 0;
+            let filledSlots = 0;
+            if (absIds.length > 0) {
+                appState.classes.forEach(cls => {
+                    (appState.schedule?.[cls.id]?.[reliefDay] || []).forEach((cell, idx) => {
+                        if (!cell || cell.fixed || !absIds.includes(cell.teacherId)) return;
+                        totalSlots++;
+                        if (appState.reliefAssignments?.[`${reliefDay}_${cls.id}_${idx}`]) filledSlots++;
+                    });
+                });
+            }
+            setText('stat-relief', `${filledSlots} / ${totalSlots}`);
+            setText('stat-relief-day', `Hari: ${reliefDay}`);
+            const navBadge = document.getElementById('nav-relief-badge');
+            if (navBadge) {
+                const pending = Math.max(0, totalSlots - filledSlots);
+                navBadge.textContent = pending;
+                navBadge.classList.toggle('hidden', pending === 0);
+            }
         }
 
         function setTimetableViewMode(mode) {
@@ -1105,9 +1159,11 @@
             ['class', 'teacher', 'master', 'room', 'analysis'].forEach(m => {
                 const btn = document.getElementById('view-mode-' + m);
                 if (!btn) return;
-                btn.className = m === mode
-                    ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition'
-                    : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                const active = m === mode;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-blue-700', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('text-slate-600', !active);
             });
             populateTimetableSelector();
             renderTimetable();
@@ -1115,34 +1171,23 @@
 
         function populateTimetableSelector() {
             const sel = document.getElementById('timetable-selector');
-            if (!sel) return;
-
+            if (!sel || !appState) return;
             if (timetableViewMode === 'class') {
-                sel.classList.remove('hidden');
-                sel.innerHTML = appState.classes.map(c => `<option value="${c.id}">Kelas: ${c.name}</option>`).join('');
+                sel.innerHTML = (appState.classes || []).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
             } else if (timetableViewMode === 'teacher') {
-                sel.classList.remove('hidden');
-                sel.innerHTML = appState.teachers.map(t => `<option value="${t.id}">${t.shortName} — ${t.name}</option>`).join('');
+                sel.innerHTML = (appState.teachers || []).map(t => `<option value="${t.id}">${t.shortName} — ${t.name}</option>`).join('');
             } else if (timetableViewMode === 'master') {
-                sel.classList.remove('hidden');
-                sel.innerHTML = DAYS.map(d => `<option value="${d}">Hari: ${d}</option>`).join('');
+                sel.innerHTML = DAYS.map(d => `<option value="${d}">${d}</option>`).join('');
             } else if (timetableViewMode === 'room') {
-                sel.classList.remove('hidden');
-                const rooms = [...new Set(appState.subjects.map(s => s.room).filter(Boolean))];
-                sel.innerHTML = rooms.map(r => `<option value="${r}">Bilik Khas: ${r}</option>`).join('');
+                const rooms = [...new Set((appState.subjects || []).map(x => x.room).filter(Boolean))];
+                sel.innerHTML = (rooms.length ? rooms : ['Makmal Sains']).map(r => `<option value="${r}">${r}</option>`).join('');
             } else if (timetableViewMode === 'analysis') {
-                sel.classList.remove('hidden');
-                const prev = sel.value;
-                sel.innerHTML = [
-                    `<option value="tahun1">Tahun 1 (Purata • KP2027)</option>`,
-                    `<option value="tahun23">Tahun 2–3 (Purata • KSSR)</option>`,
-                    `<option value="tahap1">Tahap 1 (Purata Tahun 1–3)</option>`,
-                    `<option value="tahap2">Tahap 2 (Purata Tahun 4–6)</option>`,
-                    ...appState.classes.map(c => `<option value="${c.id}">Kelas: ${c.name}</option>`)
-                ].join('');
-                if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-            } else {
-                sel.classList.add('hidden');
+                sel.innerHTML = `
+                    <option value="tahun1">Tahun 1 (Purata KP2027)</option>
+                    <option value="tahun23">Tahun 2–3 (Purata KSSR)</option>
+                    <option value="tahap1">Tahap 1 (Tahun 1–3)</option>
+                    <option value="tahap2">Tahap 2 (Tahun 4–6)</option>
+                ` + (appState.classes || []).map(c => `<option value="${c.id}">Kelas: ${c.name}</option>`).join('');
             }
         }
 
@@ -1231,14 +1276,47 @@
             } else if (timetableViewMode === 'master') {
                 const day = DAYS.includes(selVal) ? selVal : 'ISNIN';
                 titleEl.textContent = `JADUAL INDUK HARIAN — HARI ${day}`;
+
+                // Kesan pertindihan guru pada hari ini secara langsung
+                const conflictKeys = {};
+                const conflictMessages = [];
+                for (let idx = 0; idx < 11; idx++) {
+                    const tMap = {};
+                    appState.classes.forEach(cls => {
+                        const cell = appState.schedule?.[cls.id]?.[day]?.[idx];
+                        if (!cell || cell.fixed) return;
+                        [cell.teacherId, cell.teacher2Id].filter(Boolean).forEach(tid => {
+                            if (!tMap[tid]) tMap[tid] = [];
+                            tMap[tid].push(cls.id);
+                        });
+                    });
+                    Object.entries(tMap).forEach(([tid, cIds]) => {
+                        if (cIds.length > 1) {
+                            const tObj = appState.teachers.find(t => t.id === tid);
+                            const cNames = cIds.map(id => appState.classes.find(c => c.id === id)?.name || id).join(' & ');
+                            conflictMessages.push(`Masa ${idx + 1}: <strong>${tObj?.shortName || tid}</strong> bertindih di kelas ${cNames}`);
+                            cIds.forEach(cid => { conflictKeys[`${cid}_${idx}`] = true; });
+                        }
+                    });
+                }
+
+                let bannerHtml = '';
+                if (conflictMessages.length > 0) {
+                    bannerHtml = `<tr><td colspan="12" class="bg-rose-50 border-b border-rose-200 px-3 py-2 text-left text-[11px] text-rose-900">
+                        <div class="font-extrabold">⚠ PERINGATAN PERTINDIHAN GURU (${conflictMessages.length}):</div>
+                        <div class="mt-0.5">${conflictMessages.join(' • ')}</div>
+                    </td></tr>`;
+                }
+
                 let html = `<thead><tr class="bg-slate-100 border-b border-slate-300 text-[10px] font-extrabold text-slate-700"><th class="py-2.5 px-3 border-r border-slate-300 w-28">KELAS</th>`;
                 for (let m = 1; m <= 11; m++) html += `<th class="py-2 px-1.5 border-r border-slate-200 min-w-[74px]">MASA ${m}</th>`;
-                html += `</tr></thead><tbody>`;
+                html += `</tr>${bannerHtml}</thead><tbody>`;
                 appState.classes.forEach(cls => {
                     html += `<tr class="border-b border-slate-200"><td class="py-2.5 px-2.5 font-extrabold text-xs bg-slate-50 border-r border-slate-300">${cls.name}</td>`;
                     for (let idx = 0; idx < 11; idx++) {
                         if (!isSlotActiveForClass(cls.level, day, idx)) { html += `<td class="bg-slate-100/70 border-r border-slate-200 text-[9px] text-slate-400">-</td>`; continue; }
                         const cell = appState.schedule?.[cls.id]?.[day]?.[idx] || null;
+                        const isConflict = Boolean(conflictKeys[`${cls.id}_${idx}`]);
                         const clickAttr = isAdminMode ? `onclick="openCellEditModal('${cls.id}', '${day}', ${idx})"` : '';
                         const hoverCls = isAdminMode ? 'cursor-pointer cell-hover' : '';
                         if (!cell) {
@@ -1253,14 +1331,15 @@
                             const t1 = appState.teachers.find(x => x.id === cell.teacherId);
                             const pal = COLOR_PALETTE[sub?.color || 'blue'] || COLOR_PALETTE.blue;
                             const lockIcon = cell.locked ? ' 🔒' : '';
-                            const lockRing = cell.locked ? 'ring-2 ring-inset ring-amber-400' : '';
-                            html += `<td ${clickAttr} class="${hoverCls} ${pal.bg} ${pal.text} ${lockRing} border-r border-slate-200 p-1"><div class="font-extrabold text-[11px]">${sub?.code || '-'}${lockIcon}</div><div class="text-[9px] font-semibold truncate">${t1?.shortName || '-'}</div></td>`;
+                            const lockRing = isConflict ? 'ring-2 ring-inset ring-rose-500 bg-rose-100' : (cell.locked ? 'ring-2 ring-inset ring-amber-400' : '');
+                            const conflictBadge = isConflict ? `<div class="text-[8px] font-extrabold text-rose-700 mt-0.5">⚠ BERTINDIH</div>` : '';
+                            html += `<td ${clickAttr} class="${hoverCls} ${pal.bg} ${pal.text} ${lockRing} border-r border-slate-200 p-1"><div class="font-extrabold text-[11px]">${sub?.code || '-'}${lockIcon}</div><div class="text-[9px] font-semibold truncate">${t1?.shortName || '-'}</div>${conflictBadge}</td>`;
                         }
                     }
                     html += `</tr>`;
                 });
                 table.innerHTML = html + `</tbody>`;
-                if (badgeEl) badgeEl.textContent = `${appState.classes.length} Kelas Aktif`;
+                if (badgeEl) badgeEl.textContent = conflictMessages.length > 0 ? `⚠ ${conflictMessages.length} Konflik • ${appState.classes.length} Kelas` : `${appState.classes.length} Kelas • 0 Konflik`;
             } else if (timetableViewMode === 'room') {
                 const rooms = [...new Set(appState.subjects.map(x => x.room).filter(Boolean))];
                 const room = rooms.includes(selVal) ? selVal : (rooms[0] || 'Makmal Sains');
@@ -1496,379 +1575,40 @@
         function saveEditedCell() {
             if (!editingCellContext) return;
             const { clsId, day, slotIdx } = editingCellContext;
+            const subjectId = document.getElementById('cell-subject-select').value;
+            const teacherId = document.getElementById('cell-teacher-select').value;
+            const teacher2Id = document.getElementById('cell-teacher2-select').value || '';
+
+            // Semak peringatan pertindihan guru sebelum menyimpan
+            const conflicts = [];
+            appState.classes.forEach(otherCls => {
+                if (otherCls.id === clsId) return;
+                const oc = appState.schedule?.[otherCls.id]?.[day]?.[slotIdx];
+                if (!oc || oc.fixed) return;
+                if (teacherId && (oc.teacherId === teacherId || oc.teacher2Id === teacherId)) {
+                    const tName = appState.teachers.find(t => t.id === teacherId)?.shortName || teacherId;
+                    conflicts.push(`${tName} bertindih dengan ${otherCls.name}`);
+                }
+                if (teacher2Id && (oc.teacherId === teacher2Id || oc.teacher2Id === teacher2Id)) {
+                    const tName = appState.teachers.find(t => t.id === teacher2Id)?.shortName || teacher2Id;
+                    conflicts.push(`${tName} bertindih dengan ${otherCls.name}`);
+                }
+            });
+
             if (!appState.schedule[clsId]) appState.schedule[clsId] = {};
             if (!appState.schedule[clsId][day]) appState.schedule[clsId][day] = [];
             const existing = appState.schedule[clsId][day][slotIdx];
             appState.schedule[clsId][day][slotIdx] = {
-                subjectId: document.getElementById('cell-subject-select').value,
-                teacherId: document.getElementById('cell-teacher-select').value,
-                teacher2Id: document.getElementById('cell-teacher2-select').value || '',
+                subjectId,
+                teacherId,
+                teacher2Id,
                 locked: Boolean(existing?.locked)
             };
-            saveState(); closeModal('cell-edit-modal'); renderTimetable(); showToast('Slot disimpan.', 'success');
-        }
-
-        function toggleCellTimeOff() {
-            if (!editingCellContext) return;
-            const { clsId, day, slotIdx } = editingCellContext;
-            if (!appState.schedule[clsId]) appState.schedule[clsId] = {};
-            if (!appState.schedule[clsId][day]) appState.schedule[clsId][day] = [];
-            const existing = appState.schedule[clsId][day][slotIdx];
-            if (existing && !existing.fixed && existing.subjectId) {
-                existing.locked = !existing.locked;
-                showToast(existing.locked ? 'Slot dikunci (Time Off) — tidak berubah semasa Jana Automatik.' : 'Kunci dibuka.', 'success');
-            } else if (existing && existing.timeOff) {
-                appState.schedule[clsId][day][slotIdx] = null;
-                showToast('Kunci TIME OFF dibuka.', 'info');
+            saveState(); closeModal('cell-edit-modal'); renderTimetable();
+            if (conflicts.length > 0) {
+                showToast(`Disimpan dengan AMARAN PERTINDIHAN: ${conflicts.join(', ')}`, 'error');
             } else {
-                appState.schedule[clsId][day][slotIdx] = { fixed: true, timeOff: true, locked: true, label: 'TIME OFF' };
-                showToast('Slot dikunci sebagai TIME OFF.', 'success');
-            }
-            saveState();
-            closeModal('cell-edit-modal');
-            renderTimetable();
-        }
-
-        function clearEditedCell() {
-            if (!editingCellContext) return;
-            const { clsId, day, slotIdx } = editingCellContext;
-            if (appState.schedule?.[clsId]?.[day]) {
-                appState.schedule[clsId][day][slotIdx] = null;
-            }
-            saveState();
-            closeModal('cell-edit-modal');
-            renderTimetable();
-            showToast('Petak jadual dikosongkan.', 'info');
-        }
-
-        function getClassBlockTargetInfo(cls) {
-            const def = getInitialData().settings.blockTargets;
-            const targets = appState.settings?.blockTargets || def;
-            const cfg = targets[cls.level] || def[cls.level] || { required: 44, pkPerWeek: 0, label: cls.level };
-            const totalReq = Number(cfg.required || 0);
-            const pkBlocks = Number(cfg.pkPerWeek || 0);
-            const slotTarget = Math.max(0, Math.round(totalReq - pkBlocks));
-            return { totalReq, pkBlocks, slotTarget, label: cfg.label || cls.level };
-        }
-
-        // Ambil ketetapan masa setiap mata pelajaran (mengutamakan stdT1/stdT23/stdT46 jika ditetapkan di tab Subjek)
-        function getEffectivePeriodsForAlloc(cls, al) {
-            const sub = appState.subjects.find(s => s.id === al.subjectId);
-            if (sub) {
-                if (cls.level === 'tahun1' && sub.stdT1 !== '' && sub.stdT1 !== undefined && Number(sub.stdT1) > 0) {
-                    return Number(sub.stdT1);
-                }
-                if (cls.level === 'tahap1' && sub.stdT23 !== '' && sub.stdT23 !== undefined && Number(sub.stdT23) > 0) {
-                    return Number(sub.stdT23);
-                }
-                if (cls.level === 'tahap2' && sub.stdT46 !== '' && sub.stdT46 !== undefined && Number(sub.stdT46) > 0) {
-                    return Number(sub.stdT46);
-                }
-            }
-            return Number(al.periods || 0);
-        }
-
-        function buildCandidateSchedule(seedIndex) {
-            const cand = {};
-            const teacherBusy = {};
-            const roomBusy = {};
-
-            // Penjana rawak berpandukan seed supaya setiap klik menghasilkan variasi susunan optimum
-            let sVal = ((seedIndex + 1) * 9301 + 49297) % 233280;
-            const nextRand = () => {
-                sVal = (sVal * 9301 + 49297) % 233280;
-                return sVal / 233280;
-            };
-            const shuffleArray = (arr) => {
-                const copy = [...arr];
-                for (let i = copy.length - 1; i > 0; i--) {
-                    const j = Math.floor(nextRand() * (i + 1));
-                    [copy[i], copy[j]] = [copy[j], copy[i]];
-                }
-                return copy;
-            };
-
-            const markBusy = (d, idx, t1, t2, room) => {
-                if (t1) teacherBusy[`${t1}_${d}_${idx}`] = true;
-                if (t2) teacherBusy[`${t2}_${d}_${idx}`] = true;
-                if (room) roomBusy[`${room}_${d}_${idx}`] = true;
-            };
-            const unmarkBusy = (d, idx, t1, t2, room) => {
-                if (t1) delete teacherBusy[`${t1}_${d}_${idx}`];
-                if (t2) delete teacherBusy[`${t2}_${d}_${idx}`];
-                if (room) delete roomBusy[`${room}_${d}_${idx}`];
-            };
-            const isDoubleSub = (subId) => {
-                const sub = appState.subjects.find(s => s.id === subId);
-                return sub?.rule === 'double_period';
-            };
-            const isFree = (cls, d, idx, t1, t2, room) => {
-                if (!isSlotActiveForClass(cls.level, d, idx)) return false;
-                if (cand[cls.id][d][idx] !== null) return false;
-                if (t1 && teacherBusy[`${t1}_${d}_${idx}`]) return false;
-                if (t2 && teacherBusy[`${t2}_${d}_${idx}`]) return false;
-                if (room && roomBusy[`${room}_${d}_${idx}`]) return false;
-                return true;
-            };
-
-            appState.classes.forEach(cls => {
-                cand[cls.id] = {};
-                DAYS.forEach(d => {
-                    cand[cls.id][d] = Array(11).fill(null);
-                    const exDay = appState.schedule?.[cls.id]?.[d] || [];
-                    for (let idx = 0; idx < 11; idx++) {
-                        const ex = exDay[idx];
-                        if (ex && (ex.timeOff || ex.locked)) {
-                            cand[cls.id][d][idx] = { ...ex };
-                            if (!ex.fixed && ex.subjectId) {
-                                const exSub = appState.subjects.find(s => s.id === ex.subjectId);
-                                markBusy(d, idx, ex.teacherId, ex.teacher2Id, exSub?.room || '');
-                            }
-                        }
-                    }
-                });
-                if (!cand[cls.id]['ISNIN'][0]) cand[cls.id]['ISNIN'][0] = { fixed: true, label: 'PER' };
-                if (cls.level === 'tahap2') {
-                    if (!cand[cls.id]['SELASA'][0]) cand[cls.id]['SELASA'][0] = { fixed: true, label: '1M1S' };
-                    if (!cand[cls.id]['SELASA'][1]) cand[cls.id]['SELASA'][1] = { fixed: true, label: '1M1S' };
-                    if (!cand[cls.id]['RABU'][0]) cand[cls.id]['RABU'][0] = { fixed: true, label: 'KOKO' };
-                    if (!cand[cls.id]['RABU'][1]) cand[cls.id]['RABU'][1] = { fixed: true, label: 'KOKO' };
-                }
-            });
-
-            let placedCount = 0;
-            let totalNeeded = 0;
-
-            // Pusingan 1: Utamakan subjek berkembar (double_period) & PJ sebelum rehat (Selasa-Jumaat)
-            shuffleArray(appState.classes).forEach(cls => {
-                const { slotTarget } = getClassBlockTargetInfo(cls);
-                const recessBoundary = cls.level === 'tahap2' ? 5 : 4;
-                const allocs = shuffleArray(cls.allocations || []).sort((a, b) => {
-                    const dA = isDoubleSub(a.subjectId) ? 1 : 0;
-                    const dB = isDoubleSub(b.subjectId) ? 1 : 0;
-                    if (dA !== dB) return dB - dA;
-                    return Number(b.periods || 0) - Number(a.periods || 0);
-                });
-
-                const countClassUsedSlots = () => {
-                    let used = 0;
-                    DAYS.forEach(d => cand[cls.id][d].forEach(c => { if (c) used++; }));
-                    return used;
-                };
-
-                allocs.forEach(al => {
-                    const sub = appState.subjects.find(s => s.id === al.subjectId);
-                    const room = sub?.room || '';
-                    const mustPair = sub?.rule === 'double_period';
-                    let lockedAlready = 0;
-                    DAYS.forEach(d => cand[cls.id][d].forEach(c => {
-                        if (c && !c.fixed && c.locked && c.subjectId === al.subjectId) lockedAlready++;
-                    }));
-                    const targetP = getEffectivePeriodsForAlloc(cls, al);
-                    let rem = Math.max(0, targetP - lockedAlready);
-                    totalNeeded += targetP;
-                    placedCount += lockedAlready;
-
-                    const allowedDays = sub?.rule === 'before_recess' ? ['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'] : [...DAYS];
-
-                    // Cuba tempatkan pasangan 2 masa dahulu bagi subjek berkembar atau agihan >= 2
-                    while (rem >= 2 && mustPair && countClassUsedSlots() + 2 <= slotTarget) {
-                        let placedPair = false;
-                        for (const d of shuffleArray(allowedDays)) {
-                            const maxSlot = cls.level === 'tahap2' ? 10 : 8;
-                            for (let idx = 0; idx < maxSlot; idx++) {
-                                if (idx === recessBoundary - 1) continue;
-                                if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room) &&
-                                    isFree(cls, d, idx + 1, al.teacherId, al.teacher2Id, room)) {
-                                    cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                    cand[cls.id][d][idx + 1] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                    markBusy(d, idx, al.teacherId, al.teacher2Id, room);
-                                    markBusy(d, idx + 1, al.teacherId, al.teacher2Id, room);
-                                    rem -= 2;
-                                    placedCount += 2;
-                                    placedPair = true;
-                                    break;
-                                }
-                            }
-                            if (placedPair) break;
-                        }
-                        if (!placedPair) break;
-                    }
-
-                    // Tempatkan baki slot mengikut hari & waktu yang dibenarkan (hadkan mengikut sasaran blok)
-                    for (const d of shuffleArray(allowedDays)) {
-                        if (rem <= 0 || countClassUsedSlots() >= slotTarget) break;
-                        const maxIdx = sub?.rule === 'before_recess' ? recessBoundary : 11;
-                        for (let idx = 0; idx < maxIdx && rem > 0 && countClassUsedSlots() < slotTarget; idx++) {
-                            if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
-                                cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                markBusy(d, idx, al.teacherId, al.teacher2Id, room);
-                                rem--;
-                                placedCount++;
-                            }
-                        }
-                    }
-                });
-            });
-
-            // Pusingan 2 (Backfill & 1-Hop Swap): Penuhkan semua baki subjek hingga tepat sasaran blok
-            for (let pass = 0; pass < 3; pass++) {
-                let filledAny = false;
-                appState.classes.forEach(cls => {
-                    const { slotTarget } = getClassBlockTargetInfo(cls);
-                    const countClassUsedSlots = () => {
-                        let used = 0;
-                        DAYS.forEach(d => cand[cls.id][d].forEach(c => { if (c) used++; }));
-                        return used;
-                    };
-
-                    (cls.allocations || []).forEach(al => {
-                        const sub = appState.subjects.find(s => s.id === al.subjectId);
-                        const room = sub?.room || '';
-                        const isBeforeRecessSub = sub?.rule === 'before_recess';
-                        const allowedSubDays = isBeforeRecessSub ? ['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'] : [...DAYS];
-                        const maxSubIdx = isBeforeRecessSub ? (cls.level === 'tahap2' ? 5 : 4) : 11;
-                        let cur = 0;
-                        DAYS.forEach(d => cand[cls.id][d].forEach(c => {
-                            if (c && !c.fixed && c.subjectId === al.subjectId) cur++;
-                        }));
-                        let deficit = getEffectivePeriodsForAlloc(cls, al) - cur;
-
-                        while (deficit > 0 && countClassUsedSlots() < slotTarget) {
-                            let placed = false;
-                            // 1) Cari mana-mana slot kosong bebas konflik (hormati peraturan PJ sebelum rehat, tiada Isnin)
-                            for (const d of shuffleArray(allowedSubDays)) {
-                                for (let idx = 0; idx < maxSubIdx; idx++) {
-                                    if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
-                                        cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                        markBusy(d, idx, al.teacherId, al.teacher2Id, room);
-                                        deficit--;
-                                        placedCount++;
-                                        placed = true;
-                                        filledAny = true;
-                                        break;
-                                    }
-                                }
-                                if (placed) break;
-                            }
-                            // 2) Cuba tukaran 1-langkah (Swap) tanpa mengusik slot fixed / timeOff / locked atau melanggar peraturan PJ
-                            if (!placed) {
-                                for (const d of shuffleArray(allowedSubDays)) {
-                                    for (let idx = 0; idx < maxSubIdx; idx++) {
-                                        const ex = cand[cls.id][d][idx];
-                                        if (!ex || ex.fixed || ex.timeOff || ex.locked || ex.subjectId === al.subjectId || isDoubleSub(ex.subjectId)) continue;
-                                        const exSub = appState.subjects.find(s => s.id === ex.subjectId);
-                                        const exRoom = exSub?.room || '';
-                                        const exBeforeRecess = exSub?.rule === 'before_recess';
-                                        const exAllowedDays = exBeforeRecess ? ['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'] : [...DAYS];
-                                        const exMaxIdx = exBeforeRecess ? (cls.level === 'tahap2' ? 5 : 4) : 11;
-                                        unmarkBusy(d, idx, ex.teacherId, ex.teacher2Id, exRoom);
-                                        cand[cls.id][d][idx] = null;
-
-                                        if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
-                                            let moved = false;
-                                            for (const d2 of shuffleArray(exAllowedDays)) {
-                                                for (let idx2 = 0; idx2 < exMaxIdx; idx2++) {
-                                                    if (isFree(cls, d2, idx2, ex.teacherId, ex.teacher2Id, exRoom)) {
-                                                        cand[cls.id][d2][idx2] = ex;
-                                                        markBusy(d2, idx2, ex.teacherId, ex.teacher2Id, exRoom);
-                                                        cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                                        markBusy(d, idx, al.teacherId, al.teacher2Id, room);
-                                                        deficit--;
-                                                        placedCount++;
-                                                        moved = true;
-                                                        placed = true;
-                                                        filledAny = true;
-                                                        break;
-                                                    }
-                                                }
-                                                if (moved) break;
-                                            }
-                                            if (moved) break;
-                                        }
-                                        cand[cls.id][d][idx] = ex;
-                                        markBusy(d, idx, ex.teacherId, ex.teacher2Id, exRoom);
-                                    }
-                                    if (placed) break;
-                                }
-                            }
-                            if (!placed) break;
-                        }
-                    });
-                });
-                if (!filledAny) break;
-            }
-
-            // Pusingan 3 (Auto-Penuhkan Mengikut Blok Diperlukan): Jika masih ada baki slot kurang daripada sasaran blok
-            appState.classes.forEach(cls => {
-                const { slotTarget } = getClassBlockTargetInfo(cls);
-                const countClassUsedSlots = () => {
-                    let used = 0;
-                    DAYS.forEach(d => cand[cls.id][d].forEach(c => { if (c) used++; }));
-                    return used;
-                };
-                if (countClassUsedSlots() >= slotTarget) return;
-
-                const fillerAllocs = shuffleArray((cls.allocations || []).filter(al => {
-                    const sub = appState.subjects.find(s => s.id === al.subjectId);
-                    return sub && sub.rule !== 'before_recess';
-                }));
-                if (fillerAllocs.length === 0) return;
-
-                let guard = 0;
-                while (countClassUsedSlots() < slotTarget && guard < 120) {
-                    guard++;
-                    let placedExtra = false;
-                    // Utamakan subjek yang masih kurang berbanding ketetapan masa
-                    const sortedFillers = shuffleArray(fillerAllocs).sort((a, b) => {
-                        const countCur = (subId) => {
-                            let n = 0;
-                            DAYS.forEach(dd => cand[cls.id][dd].forEach(c => { if (c && !c.fixed && c.subjectId === subId) n++; }));
-                            return n;
-                        };
-                        const gapA = getEffectivePeriodsForAlloc(cls, a) - countCur(a.subjectId);
-                        const gapB = getEffectivePeriodsForAlloc(cls, b) - countCur(b.subjectId);
-                        return gapB - gapA;
-                    });
-                    for (const d of shuffleArray(DAYS)) {
-                        if (countClassUsedSlots() >= slotTarget) break;
-                        for (let idx = 0; idx < 11 && countClassUsedSlots() < slotTarget; idx++) {
-                            if (!isSlotActiveForClass(cls.level, d, idx) || cand[cls.id][d][idx] !== null) continue;
-                            for (const al of sortedFillers) {
-                                const sub = appState.subjects.find(s => s.id === al.subjectId);
-                                const room = sub?.room || '';
-                                if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
-                                    cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
-                                    markBusy(d, idx, al.teacherId, al.teacher2Id, room);
-                                    placedCount++;
-                                    placedExtra = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    if (!placedExtra) break;
-                }
-            });
-
-            return { schedule: cand, placedCount, totalNeeded, score: placedCount * 100 - (totalNeeded - placedCount) * 500 };
-        }
-
-        function runSmartGenerator() {
-            if (!isAdminMode) { openAdminLoginModal(); return; }
-            generatorRunCycle++;
-            const baseSeed = generatorRunCycle * 100;
-            let best = null;
-            for (let i = 0; i < 20; i++) {
-                const res = buildCandidateSchedule(baseSeed + i);
-                if (!best || res.score > best.score) best = res;
-            }
-            if (best) {
-                appState.schedule = best.schedule;
-                saveState();
-                renderTimetable();
-                updateDashboardStats();
-                showToast(`Jadual penuh dijana (${best.placedCount}/${best.totalNeeded} waktu) — semua slot Time Off 🔒 kekal!`, 'success');
+                showToast('Slot disimpan tanpa sebarang pertindihan guru.', 'success');
             }
         }
 
@@ -1967,6 +1707,16 @@
         }
         function printReliefPDF() {
             window.print();
+        }
+        function onReliefDateChange(dateStr) {
+            if (!dateStr) return;
+            const d = new Date(dateStr + 'T00:00:00');
+            const dayMap = { 1: 'ISNIN', 2: 'SELASA', 3: 'RABU', 4: 'KHAMIS', 5: 'JUMAAT' };
+            const mappedDay = dayMap[d.getDay()];
+            const sel = document.getElementById('relief-day-select');
+            if (sel && mappedDay) sel.value = mappedDay;
+            renderReliefTab();
+            updateDashboardStats();
         }
         function addAbsentTeacher() {
             const tid = document.getElementById('absent-teacher-select')?.value;
@@ -2094,8 +1844,6 @@
                 return `<tr class="border-b border-slate-200"><td class="py-2 px-3">${i + 1}</td><td class="py-2 px-3 font-bold">${t.shortName}</td><td class="py-2 px-3 text-center">${orig}w</td><td class="py-2 px-3 text-center">${st.days.size} hari</td><td class="py-2 px-3 text-center font-bold text-blue-800">${st.count}w</td><td class="py-2 px-3 text-center">${yStats[t.id] || 0}w</td><td class="py-2 px-3 text-slate-600 text-[11px]">${st.details.join(', ') || '-'}</td></tr>`;
             }).join('');
         }
-        function copyReliefWhatsApp() { showToast('Info guru ganti disalin ke papan keratan.', 'success'); }
-        function printReliefPDF() { window.print(); }
 
         function renderTeachersTab() {
             const grid = document.getElementById('teachers-grid');
@@ -2541,13 +2289,16 @@
         function saveEmbeddedStateHTML() {
             // Simpan sebarang perubahan terkini dalam medan Tetapan terlebih dahulu
             saveSettings();
-            const encodedState = JSON.stringify(appState).replace(/<\/script>/gi, '<\\/script>');
-            const markerId = 'id="schedulix-embedded-state"';
+            const closeScriptTag = '</scr' + 'ipt>';
+            const openScriptTag = '<scr' + 'ipt id="schedulix-embedded-state">';
+            const closeTagRegex = new RegExp('</scr' + 'ipt>', 'gi');
+            const encodedState = JSON.stringify(appState).replace(closeTagRegex, '<\\/scr' + 'ipt>');
             let docHtml = document.documentElement.outerHTML;
 
             // Buang skrip data lama jika ada sebelum menyematkan versi terkini
-            docHtml = docHtml.replace(/<script id="schedulix-embedded-state">[\s\S]*?<\/script>/gi, '');
-            const stateScript = `<script id="schedulix-embedded-state">window.__SCHEDULIX_EMBEDDED_STATE__ = ${encodedState};<\/script>\n</body>`;
+            const oldStateRegex = new RegExp('<scr' + 'ipt id="schedulix-embedded-state">[\\s\\S]*?</scr' + 'ipt>', 'gi');
+            docHtml = docHtml.replace(oldStateRegex, '');
+            const stateScript = `${openScriptTag}window.__SCHEDULIX_EMBEDDED_STATE__ = ${encodedState};${closeScriptTag}\n</body>`;
             docHtml = docHtml.replace(/<\/body>/i, stateScript);
 
             const blob = new Blob(['<!DOCTYPE html>\n' + docHtml], { type: 'text/html;charset=utf-8' });
@@ -2563,6 +2314,298 @@
             appState = getInitialData();
             appState.schedule = buildCandidateSchedule(0).schedule;
             saveState(); updateDashboardStats(); showToast('Data penuh 10 kelas, 24 guru & 16 subjek dipulihkan!', 'success');
+        }
+
+        function clearEditedCell() {
+            if (!editingCellContext) return;
+            const { clsId, day, slotIdx } = editingCellContext;
+            if (!appState.schedule[clsId]) appState.schedule[clsId] = {};
+            if (!appState.schedule[clsId][day]) appState.schedule[clsId][day] = [];
+            appState.schedule[clsId][day][slotIdx] = null;
+            saveState();
+            closeModal('cell-edit-modal');
+            renderTimetable();
+            showToast('Slot dikosongkan.', 'info');
+        }
+
+        function toggleCellTimeOff() {
+            if (!editingCellContext) return;
+            const { clsId, day, slotIdx } = editingCellContext;
+            if (!appState.schedule[clsId]) appState.schedule[clsId] = {};
+            if (!appState.schedule[clsId][day]) appState.schedule[clsId][day] = [];
+            const cell = appState.schedule[clsId][day][slotIdx];
+            if (cell?.timeOff) {
+                appState.schedule[clsId][day][slotIdx] = null;
+                showToast('Kunci Time Off dibuka.', 'info');
+            } else if (cell && !cell.fixed && cell.subjectId) {
+                cell.locked = !cell.locked;
+                showToast(cell.locked ? 'Slot dikunci 🔒.' : 'Kunci slot dibuka.', 'info');
+            } else {
+                appState.schedule[clsId][day][slotIdx] = { timeOff: true, locked: true, label: 'TIME OFF' };
+                showToast('Slot ditetapkan sebagai TIME OFF 🔒.', 'success');
+            }
+            saveState();
+            closeModal('cell-edit-modal');
+            renderTimetable();
+        }
+
+        function getEffectivePeriodsForAlloc(cls, al) {
+            const sub = appState.subjects.find(s => s.id === al.subjectId);
+            if (sub) {
+                if (cls.level === 'tahun1' && sub.stdT1) return Number(sub.stdT1);
+                if (cls.level === 'tahap1' && sub.stdT23) return Number(sub.stdT23);
+                if (cls.level === 'tahap2' && sub.stdT46) return Number(sub.stdT46);
+            }
+            return Number(al.periods || 0);
+        }
+
+        function buildCandidateSchedule(seed = 0) {
+            const schedule = {};
+            const teacherBusy = {};
+            const roomBusy = {};
+
+            const busyKey = (day, idx, id) => `${day}_${idx}_${id}`;
+            const isBusy = (day, idx, tIds, room) => {
+                for (const tid of tIds) {
+                    if (tid && teacherBusy[busyKey(day, idx, tid)]) return true;
+                }
+                if (room && roomBusy[busyKey(day, idx, room)]) return true;
+                return false;
+            };
+            const markBusy = (day, idx, tIds, room) => {
+                for (const tid of tIds) {
+                    if (tid) teacherBusy[busyKey(day, idx, tid)] = true;
+                }
+                if (room) roomBusy[busyKey(day, idx, room)] = true;
+            };
+
+            const isValidRule = (cls, sub, day, idx) => {
+                if (!isSlotActiveForClass(cls.level, day, idx)) return false;
+                if (sub?.rule === 'before_recess') {
+                    const recessBoundary = cls.level === 'tahap2' ? 5 : 4;
+                    if (day === 'ISNIN' || idx >= recessBoundary) return false;
+                }
+                return true;
+            };
+
+            // Inisialisasi & kekalkan slot locked / timeOff / fixed (PER, 1M1S, KOKO)
+            appState.classes.forEach(cls => {
+                schedule[cls.id] = {};
+                DAYS.forEach(day => {
+                    schedule[cls.id][day] = Array(11).fill(null);
+                    const oldDay = appState.schedule?.[cls.id]?.[day] || [];
+                    for (let idx = 0; idx < 11; idx++) {
+                        if (!isSlotActiveForClass(cls.level, day, idx)) continue;
+                        const oldCell = oldDay[idx];
+                        if (oldCell && (oldCell.timeOff || oldCell.locked)) {
+                            schedule[cls.id][day][idx] = { ...oldCell };
+                            if (!oldCell.fixed && !oldCell.timeOff) {
+                                const sub = appState.subjects.find(s => s.id === oldCell.subjectId);
+                                markBusy(day, idx, [oldCell.teacherId, oldCell.teacher2Id].filter(Boolean), sub?.room || '');
+                            }
+                        }
+                    }
+                    if (day === 'ISNIN' && !schedule[cls.id][day][0]) {
+                        schedule[cls.id][day][0] = { fixed: true, label: 'PER' };
+                    }
+                    if (cls.level === 'tahap2') {
+                        if (day === 'SELASA') {
+                            if (!schedule[cls.id][day][0]) schedule[cls.id][day][0] = { fixed: true, label: '1M1S' };
+                            if (!schedule[cls.id][day][1]) schedule[cls.id][day][1] = { fixed: true, label: '1M1S' };
+                        }
+                        if (day === 'RABU') {
+                            if (!schedule[cls.id][day][0]) schedule[cls.id][day][0] = { fixed: true, label: 'KOKO' };
+                            if (!schedule[cls.id][day][1]) schedule[cls.id][day][1] = { fixed: true, label: 'KOKO' };
+                        }
+                    }
+                });
+            });
+
+            // Kira baki waktu yang perlu ditempatkan
+            const remainingMap = {};
+            appState.classes.forEach(cls => {
+                remainingMap[cls.id] = (cls.allocations || []).map(al => {
+                    const target = getEffectivePeriodsForAlloc(cls, al);
+                    let already = 0;
+                    DAYS.forEach(day => {
+                        (schedule[cls.id][day] || []).forEach(c => {
+                            if (c && !c.fixed && !c.timeOff && c.subjectId === al.subjectId) already++;
+                        });
+                    });
+                    return { al, sub: appState.subjects.find(s => s.id === al.subjectId), remaining: Math.max(0, target - already) };
+                });
+            });
+
+            const shuffle = (arr, sVal) => {
+                const copy = [...arr];
+                let x = sVal + 1337;
+                for (let i = copy.length - 1; i > 0; i--) {
+                    x = (x * 16807) % 2147483647;
+                    const j = x % (i + 1);
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            };
+
+            // Pusingan 1: Tempatkan semua waktu PJ (berkembar/bersebelahan pada hari yang sama, Selasa–Jumaat sebelum rehat)
+            const classesOrder = shuffle(appState.classes, seed);
+            const prioritySet = new Set(['s_tas', 's_piq', 's_piu', 's_jw', 's_ba', 's_bc', 's_sns', 's_psv', 's_mz', 's_pj', 's_pk']);
+            classesOrder.forEach(cls => {
+                const pjItem = remainingMap[cls.id].find(it => it.sub?.rule === 'before_recess' && it.remaining > 0);
+                if (!pjItem) return;
+                const tIds = [pjItem.al.teacherId, pjItem.al.teacher2Id].filter(Boolean);
+                const room = pjItem.sub?.room || '';
+                const recessBoundary = cls.level === 'tahap2' ? 5 : 4;
+                const allowedDays = shuffle(['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'], seed + 3);
+                const needed = pjItem.remaining;
+                let placedAll = false;
+                for (const day of allowedDays) {
+                    if (placedAll) break;
+                    for (let startIdx = 0; startIdx <= recessBoundary - needed; startIdx++) {
+                        let ok = true;
+                        for (let k = 0; k < needed; k++) {
+                            const idx = startIdx + k;
+                            if (!isValidRule(cls, pjItem.sub, day, idx) || schedule[cls.id][day][idx] || isBusy(day, idx, tIds, room)) { ok = false; break; }
+                        }
+                        if (ok) {
+                            for (let k = 0; k < needed; k++) {
+                                const idx = startIdx + k;
+                                schedule[cls.id][day][idx] = { subjectId: pjItem.al.subjectId, teacherId: pjItem.al.teacherId, teacher2Id: pjItem.al.teacher2Id || '' };
+                                markBusy(day, idx, tIds, room);
+                            }
+                            pjItem.remaining = 0;
+                            placedAll = true;
+                            break;
+                        }
+                    }
+                }
+            });
+
+            // Pusingan 2: Tempatkan subjek berkembar (PSV, RBT) bersebelahan tanpa melintasi waktu rehat
+            classesOrder.forEach(cls => {
+                const doubles = remainingMap[cls.id].filter(it => it.sub?.rule === 'double_period' && it.remaining >= 2);
+                doubles.forEach(item => {
+                    const tIds = [item.al.teacherId, item.al.teacher2Id].filter(Boolean);
+                    const room = item.sub?.room || '';
+                    const recessBoundary = cls.level === 'tahap2' ? 5 : 4;
+                    const dayOrder = shuffle(DAYS, seed + 7);
+                    while (item.remaining >= 2) {
+                        let placed = false;
+                        for (const day of dayOrder) {
+                            if (placed) break;
+                            for (let idx = 0; idx < 10; idx++) {
+                                if (idx === recessBoundary - 1) continue; // elak melintasi waktu rehat
+                                if (!isValidRule(cls, item.sub, day, idx) || !isValidRule(cls, item.sub, day, idx + 1)) continue;
+                                if (schedule[cls.id][day][idx] || schedule[cls.id][day][idx + 1]) continue;
+                                if (isBusy(day, idx, tIds, room) || isBusy(day, idx + 1, tIds, room)) continue;
+                                schedule[cls.id][day][idx] = { subjectId: item.al.subjectId, teacherId: item.al.teacherId, teacher2Id: item.al.teacher2Id || '' };
+                                schedule[cls.id][day][idx + 1] = { subjectId: item.al.subjectId, teacherId: item.al.teacherId, teacher2Id: item.al.teacher2Id || '' };
+                                markBusy(day, idx, tIds, room);
+                                markBusy(day, idx + 1, tIds, room);
+                                item.remaining -= 2;
+                                placed = true;
+                                break;
+                            }
+                        }
+                        if (!placed) break;
+                    }
+                });
+            });
+
+            // Pusingan 3: Isi semua baki agihan mata pelajaran (utamakan Tasmik, Pendidikan Islam & BA/BC dahulu)
+            let unplacedCount = 0;
+            classesOrder.forEach(cls => {
+                const items = shuffle(remainingMap[cls.id].filter(it => it.remaining > 0), seed + 19);
+                items.sort((a, b) => {
+                    const ap = prioritySet.has(a.al.subjectId) ? 1 : 0;
+                    const bp = prioritySet.has(b.al.subjectId) ? 1 : 0;
+                    if (ap !== bp) return bp - ap;
+                    return b.remaining - a.remaining;
+                });
+                items.forEach(item => {
+                    const tIds = [item.al.teacherId, item.al.teacher2Id].filter(Boolean);
+                    const room = item.sub?.room || '';
+                    while (item.remaining > 0) {
+                        let placed = false;
+                        const dayOrder = shuffle(DAYS, seed + item.remaining * 3);
+                        for (const day of dayOrder) {
+                            if (placed) break;
+                            for (let idx = 0; idx < 11; idx++) {
+                                if (!isValidRule(cls, item.sub, day, idx)) continue;
+                                if (schedule[cls.id][day][idx]) continue;
+                                if (isBusy(day, idx, tIds, room)) continue;
+                                schedule[cls.id][day][idx] = { subjectId: item.al.subjectId, teacherId: item.al.teacherId, teacher2Id: item.al.teacher2Id || '' };
+                                markBusy(day, idx, tIds, room);
+                                item.remaining--;
+                                placed = true;
+                                break;
+                            }
+                        }
+                        if (!placed) { unplacedCount += item.remaining; break; }
+                    }
+                });
+            });
+
+            // Pusingan 4: Auto-penuhkan baki slot kosong mengikut jurang terbesar (seimbangkan Tasmik & PI)
+            const targets = appState.settings?.blockTargets || getInitialData().settings.blockTargets;
+            appState.classes.forEach(cls => {
+                const cfg = targets[cls.level] || { required: 44, pkPerWeek: 0 };
+                const slotTarget = Math.max(0, Math.round(Number(cfg.required || 0) - Number(cfg.pkPerWeek || 0)));
+                let filled = 0;
+                const countBySub = {};
+                DAYS.forEach(d => {
+                    (schedule[cls.id][d] || []).forEach(c => {
+                        if (c) {
+                            filled++;
+                            if (!c.fixed && !c.timeOff && c.subjectId) countBySub[c.subjectId] = (countBySub[c.subjectId] || 0) + 1;
+                        }
+                    });
+                });
+                if (filled >= slotTarget) return;
+
+                DAYS.forEach(day => {
+                    for (let idx = 0; idx < 11 && filled < slotTarget; idx++) {
+                        if (!isSlotActiveForClass(cls.level, day, idx) || schedule[cls.id][day][idx]) continue;
+                        const candidates = (cls.allocations || []).map(al => {
+                            const sub = appState.subjects.find(s => s.id === al.subjectId);
+                            const targetP = getEffectivePeriodsForAlloc(cls, al);
+                            const currentP = countBySub[al.subjectId] || 0;
+                            const deficit = targetP - currentP;
+                            // Jangan lebihkan Sains / Alam & Manusia Tahun 1 melebihi 3 waktu wajib
+                            if (cls.level === 'tahun1' && al.subjectId === 's_sns' && currentP >= 3) return null;
+                            return { al, sub, deficit, isPiTas: prioritySet.has(al.subjectId) ? 1 : 0 };
+                        }).filter(x => x && x.sub && isValidRule(cls, x.sub, day, idx) && !isBusy(day, idx, [x.al.teacherId, x.al.teacher2Id].filter(Boolean), x.sub?.room || ''));
+                        if (candidates.length > 0) {
+                            candidates.sort((a, b) => (b.deficit - a.deficit) || (b.isPiTas - a.isPiTas));
+                            const pick = candidates[0];
+                            schedule[cls.id][day][idx] = { subjectId: pick.al.subjectId, teacherId: pick.al.teacherId, teacher2Id: pick.al.teacher2Id || '' };
+                            markBusy(day, idx, [pick.al.teacherId, pick.al.teacher2Id].filter(Boolean), pick.sub?.room || '');
+                            countBySub[pick.al.subjectId] = (countBySub[pick.al.subjectId] || 0) + 1;
+                            filled++;
+                        }
+                    }
+                });
+            });
+
+            return { schedule, unplacedCount };
+        }
+
+        function runSmartGenerator() {
+            let best = null;
+            for (let i = 0; i < 15; i++) {
+                const cand = buildCandidateSchedule(generatorRunCycle + i);
+                if (!best || cand.unplacedCount < best.unplacedCount) best = cand;
+                if (best.unplacedCount === 0) break;
+            }
+            generatorRunCycle += 15;
+            appState.schedule = best.schedule;
+            saveState();
+            renderTimetable();
+            if (currentTab === 'settings') renderSettingsBlockSummaryTable();
+            showToast(best.unplacedCount === 0
+                ? 'Jadual berjaya dijana penuh (0 konflik, 100% agihan dipenuhi)!'
+                : `Jadual dijana dengan ${best.unplacedCount} slot perlu disemak secara manual.`,
+                best.unplacedCount === 0 ? 'success' : 'info');
         }
 
         function initApp() {
