@@ -250,10 +250,16 @@
 
         <!-- TAB 6: KELAS & AGIHAN -->
         <section id="tab-classes" class="tab-content hidden space-y-4">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-900">Senarai Kelas &amp; Agihan Mata Pelajaran (10 Kelas)</h2>
                     <p class="text-xs text-slate-500">1 Cerdik hingga 6 Cerdik lengkap dengan agihan guru utama &amp; guru kedua.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openTeacherModal()" class="bg-[#0b2447] hover:bg-[#143566] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
+                        <span>+ Tambah Guru Baharu</span>
+                    </button>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="classes-grid"></div>
@@ -268,8 +274,9 @@
                         <p class="text-xs text-slate-500">Kemas kini maklumat rasmi sekolah, kata laluan Mod Admin, tempoh blok, waktu rehat 1 Sesi (Pagi), dan minggu akademik.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="exportStandaloneAppHTML()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
-                            Muat Turun App Offline (.HTML)
+                        <button onclick="saveEmbeddedStateHTML()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>Save ke HTML (Jadual Terkini)</span>
                         </button>
                         <button onclick="exportDataJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer">
                             Sandaran JSON
@@ -648,8 +655,11 @@
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto border border-slate-200 rounded-xl p-3 space-y-2" id="class-allocations-list"></div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                <button type="button" onclick="addClassAllocRow()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">+ Tambah Subjek</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="addClassAllocRow()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">+ Tambah Subjek</button>
+                    <button type="button" onclick="openTeacherModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300">+ Guru Baharu</button>
+                </div>
                 <div class="flex gap-2">
                     <button type="button" onclick="closeModal('class-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Batal</button>
                     <button type="button" onclick="saveClass()" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white">Simpan Agihan Kelas</button>
@@ -1124,6 +1134,8 @@
                 sel.classList.remove('hidden');
                 const prev = sel.value;
                 sel.innerHTML = [
+                    `<option value="tahun1">Tahun 1 (Purata • KP2027)</option>`,
+                    `<option value="tahun23">Tahun 2–3 (Purata • KSSR)</option>`,
                     `<option value="tahap1">Tahap 1 (Purata Tahun 1–3)</option>`,
                     `<option value="tahap2">Tahap 2 (Purata Tahun 4–6)</option>`,
                     ...appState.classes.map(c => `<option value="${c.id}">Kelas: ${c.name}</option>`)
@@ -1284,8 +1296,16 @@
                 let targetClasses = [];
                 let modeLabel = '';
                 let isTahap2 = false;
+                let isTahun1Only = false;
 
-                if (targetVal === 'tahap1') {
+                if (targetVal === 'tahun1') {
+                    targetClasses = appState.classes.filter(c => c.level === 'tahun1');
+                    modeLabel = 'TAHUN 1 (KP2027)';
+                    isTahun1Only = true;
+                } else if (targetVal === 'tahun23') {
+                    targetClasses = appState.classes.filter(c => c.level === 'tahap1');
+                    modeLabel = 'TAHUN 2–3 (KSSR)';
+                } else if (targetVal === 'tahap1') {
                     targetClasses = appState.classes.filter(c => c.level === 'tahun1' || c.level === 'tahap1');
                     modeLabel = 'TAHAP 1 (TAHUN 1–3)';
                     isTahap2 = false;
@@ -1298,6 +1318,7 @@
                     targetClasses = cls ? [cls] : [];
                     modeLabel = cls ? `KELAS ${cls.name.toUpperCase()}` : 'KELAS';
                     isTahap2 = cls?.level === 'tahap2';
+                    isTahun1Only = cls?.level === 'tahun1';
                 }
 
                 titleEl.textContent = `ANALISIS JAM & WAKTU PdPC — ${modeLabel} (RUJUKAN SPI KPM BIL. 5 TAHUN 2019)`;
@@ -1320,32 +1341,39 @@
                     { name: 'PERHIMPUNAN', minHrs: 16, fixedLabel: 'PER' },
                     { name: '1M1S (pilihan sek)', minHrs: null, fixedLabel: '1M1S' },
                     { name: 'KOKURIKULUM', minHrs: null, fixedLabel: 'KOKO' }
-                ] : [
+                ] : (isTahun1Only ? [
                     { name: 'BAHASA MELAYU', minHrs: 192, subIds: ['s_bm'] },
                     { name: 'BAHASA INGGERIS', minHrs: 160, subIds: ['s_bi'] },
                     { name: 'MATEMATIK', minHrs: 96, subIds: ['s_mt'] },
                     { name: 'PENDIDIKAN ISLAM / MORAL', minHrs: 96, subIds: ['s_piq', 's_piu', 's_jw'] },
                     { name: 'TASMIK (di dalam jadual)', minHrs: 32, subIds: ['s_tas'] },
                     { name: 'SAINS / ALAM & MANUSIA', minHrs: 48, subIds: ['s_sns'] },
+                    { name: 'PENDIDIKAN JASMANI', minHrs: 48, subIds: ['s_pj'] },
+                    { name: 'BAHASA ARAB / BC / BT', minHrs: 48, subIds: ['s_ba', 's_bc'] },
+                    { name: 'PERHIMPUNAN', minHrs: 16, fixedLabel: 'PER' }
+                ] : [
+                    { name: 'BAHASA MELAYU', minHrs: 192, subIds: ['s_bm'] },
+                    { name: 'BAHASA INGGERIS', minHrs: 160, subIds: ['s_bi'] },
+                    { name: 'MATEMATIK', minHrs: 96, subIds: ['s_mt'] },
+                    { name: 'PENDIDIKAN ISLAM / MORAL', minHrs: 96, subIds: ['s_piq', 's_piu', 's_jw'] },
+                    { name: 'TASMIK (di dalam jadual)', minHrs: 32, subIds: ['s_tas'] },
+                    { name: 'SAINS', minHrs: 48, subIds: ['s_sns'] },
                     { name: 'PEND. JASMANI & KESIHATAN', minHrs: 48, subIds: ['s_pj', 's_pk'] },
                     { name: 'PEND. KESENIAN (MUZIK)', minHrs: 16, subIds: ['s_mz'] },
                     { name: 'PEND. KESENIAN (SENI VISUAL)', minHrs: 32, subIds: ['s_psv'] },
                     { name: 'BAHASA ARAB / BC / BT', minHrs: 48, subIds: ['s_ba', 's_bc'] },
                     { name: 'PERHIMPUNAN', minHrs: 16, fixedLabel: 'PER' }
-                ];
+                ]);
 
-                const getScheduledAvgPeriods = (rowDef) => {
-                    if (targetClasses.length === 0) return 0;
+                const getScheduledAvgPeriods = (r) => {
+                    if (!targetClasses || targetClasses.length === 0) return 0;
                     let sum = 0;
                     targetClasses.forEach(cls => {
                         DAYS.forEach(d => {
-                            (appState.schedule?.[cls.id]?.[d] || []).forEach(cell => {
-                                if (!cell) return;
-                                if (rowDef.fixedLabel) {
-                                    if (cell.fixed && cell.label === rowDef.fixedLabel) sum++;
-                                } else if (!cell.fixed && rowDef.subIds && rowDef.subIds.includes(cell.subjectId)) {
-                                    sum++;
-                                }
+                            (appState.schedule?.[cls.id]?.[d] || []).forEach(c => {
+                                if (!c) return;
+                                if (r.fixedLabel && c.fixed && c.label === r.fixedLabel) sum++;
+                                else if (r.subIds && !c.fixed && r.subIds.includes(c.subjectId)) sum++;
                             });
                         });
                     });
@@ -1523,6 +1551,23 @@
             return { totalReq, pkBlocks, slotTarget, label: cfg.label || cls.level };
         }
 
+        // Ambil ketetapan masa setiap mata pelajaran (mengutamakan stdT1/stdT23/stdT46 jika ditetapkan di tab Subjek)
+        function getEffectivePeriodsForAlloc(cls, al) {
+            const sub = appState.subjects.find(s => s.id === al.subjectId);
+            if (sub) {
+                if (cls.level === 'tahun1' && sub.stdT1 !== '' && sub.stdT1 !== undefined && Number(sub.stdT1) > 0) {
+                    return Number(sub.stdT1);
+                }
+                if (cls.level === 'tahap1' && sub.stdT23 !== '' && sub.stdT23 !== undefined && Number(sub.stdT23) > 0) {
+                    return Number(sub.stdT23);
+                }
+                if (cls.level === 'tahap2' && sub.stdT46 !== '' && sub.stdT46 !== undefined && Number(sub.stdT46) > 0) {
+                    return Number(sub.stdT46);
+                }
+            }
+            return Number(al.periods || 0);
+        }
+
         function buildCandidateSchedule(seedIndex) {
             const cand = {};
             const teacherBusy = {};
@@ -1586,8 +1631,8 @@
                 if (cls.level === 'tahap2') {
                     if (!cand[cls.id]['SELASA'][0]) cand[cls.id]['SELASA'][0] = { fixed: true, label: '1M1S' };
                     if (!cand[cls.id]['SELASA'][1]) cand[cls.id]['SELASA'][1] = { fixed: true, label: '1M1S' };
-                    if (!cand[cls.id]['RABU'][9]) cand[cls.id]['RABU'][9] = { fixed: true, label: 'KOKU' };
-                    if (!cand[cls.id]['RABU'][10]) cand[cls.id]['RABU'][10] = { fixed: true, label: 'KOKU' };
+                    if (!cand[cls.id]['RABU'][0]) cand[cls.id]['RABU'][0] = { fixed: true, label: 'KOKO' };
+                    if (!cand[cls.id]['RABU'][1]) cand[cls.id]['RABU'][1] = { fixed: true, label: 'KOKO' };
                 }
             });
 
@@ -1619,7 +1664,7 @@
                     DAYS.forEach(d => cand[cls.id][d].forEach(c => {
                         if (c && !c.fixed && c.locked && c.subjectId === al.subjectId) lockedAlready++;
                     }));
-                    const targetP = Number(al.periods || 0);
+                    const targetP = getEffectivePeriodsForAlloc(cls, al);
                     let rem = Math.max(0, targetP - lockedAlready);
                     totalNeeded += targetP;
                     placedCount += lockedAlready;
@@ -1680,17 +1725,20 @@
                     (cls.allocations || []).forEach(al => {
                         const sub = appState.subjects.find(s => s.id === al.subjectId);
                         const room = sub?.room || '';
+                        const isBeforeRecessSub = sub?.rule === 'before_recess';
+                        const allowedSubDays = isBeforeRecessSub ? ['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'] : [...DAYS];
+                        const maxSubIdx = isBeforeRecessSub ? (cls.level === 'tahap2' ? 5 : 4) : 11;
                         let cur = 0;
                         DAYS.forEach(d => cand[cls.id][d].forEach(c => {
                             if (c && !c.fixed && c.subjectId === al.subjectId) cur++;
                         }));
-                        let deficit = Number(al.periods || 0) - cur;
+                        let deficit = getEffectivePeriodsForAlloc(cls, al) - cur;
 
                         while (deficit > 0 && countClassUsedSlots() < slotTarget) {
                             let placed = false;
-                            // 1) Cari mana-mana slot kosong bebas konflik
-                            for (const d of shuffleArray(DAYS)) {
-                                for (let idx = 0; idx < 11; idx++) {
+                            // 1) Cari mana-mana slot kosong bebas konflik (hormati peraturan PJ sebelum rehat, tiada Isnin)
+                            for (const d of shuffleArray(allowedSubDays)) {
+                                for (let idx = 0; idx < maxSubIdx; idx++) {
                                     if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
                                         cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
                                         markBusy(d, idx, al.teacherId, al.teacher2Id, room);
@@ -1703,20 +1751,24 @@
                                 }
                                 if (placed) break;
                             }
-                            // 2) Cuba tukaran 1-langkah (Swap) tanpa mengusik slot fixed / timeOff / locked
+                            // 2) Cuba tukaran 1-langkah (Swap) tanpa mengusik slot fixed / timeOff / locked atau melanggar peraturan PJ
                             if (!placed) {
-                                for (const d of shuffleArray(DAYS)) {
-                                    for (let idx = 0; idx < 11; idx++) {
+                                for (const d of shuffleArray(allowedSubDays)) {
+                                    for (let idx = 0; idx < maxSubIdx; idx++) {
                                         const ex = cand[cls.id][d][idx];
                                         if (!ex || ex.fixed || ex.timeOff || ex.locked || ex.subjectId === al.subjectId || isDoubleSub(ex.subjectId)) continue;
-                                        const exRoom = appState.subjects.find(s => s.id === ex.subjectId)?.room || '';
+                                        const exSub = appState.subjects.find(s => s.id === ex.subjectId);
+                                        const exRoom = exSub?.room || '';
+                                        const exBeforeRecess = exSub?.rule === 'before_recess';
+                                        const exAllowedDays = exBeforeRecess ? ['SELASA', 'RABU', 'KHAMIS', 'JUMAAT'] : [...DAYS];
+                                        const exMaxIdx = exBeforeRecess ? (cls.level === 'tahap2' ? 5 : 4) : 11;
                                         unmarkBusy(d, idx, ex.teacherId, ex.teacher2Id, exRoom);
                                         cand[cls.id][d][idx] = null;
 
                                         if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
                                             let moved = false;
-                                            for (const d2 of shuffleArray(DAYS)) {
-                                                for (let idx2 = 0; idx2 < 11; idx2++) {
+                                            for (const d2 of shuffleArray(exAllowedDays)) {
+                                                for (let idx2 = 0; idx2 < exMaxIdx; idx2++) {
                                                     if (isFree(cls, d2, idx2, ex.teacherId, ex.teacher2Id, exRoom)) {
                                                         cand[cls.id][d2][idx2] = ex;
                                                         markBusy(d2, idx2, ex.teacherId, ex.teacher2Id, exRoom);
@@ -1747,6 +1799,58 @@
                 if (!filledAny) break;
             }
 
+            // Pusingan 3 (Auto-Penuhkan Mengikut Blok Diperlukan): Jika masih ada baki slot kurang daripada sasaran blok
+            appState.classes.forEach(cls => {
+                const { slotTarget } = getClassBlockTargetInfo(cls);
+                const countClassUsedSlots = () => {
+                    let used = 0;
+                    DAYS.forEach(d => cand[cls.id][d].forEach(c => { if (c) used++; }));
+                    return used;
+                };
+                if (countClassUsedSlots() >= slotTarget) return;
+
+                const fillerAllocs = shuffleArray((cls.allocations || []).filter(al => {
+                    const sub = appState.subjects.find(s => s.id === al.subjectId);
+                    return sub && sub.rule !== 'before_recess';
+                }));
+                if (fillerAllocs.length === 0) return;
+
+                let guard = 0;
+                while (countClassUsedSlots() < slotTarget && guard < 120) {
+                    guard++;
+                    let placedExtra = false;
+                    // Utamakan subjek yang masih kurang berbanding ketetapan masa
+                    const sortedFillers = shuffleArray(fillerAllocs).sort((a, b) => {
+                        const countCur = (subId) => {
+                            let n = 0;
+                            DAYS.forEach(dd => cand[cls.id][dd].forEach(c => { if (c && !c.fixed && c.subjectId === subId) n++; }));
+                            return n;
+                        };
+                        const gapA = getEffectivePeriodsForAlloc(cls, a) - countCur(a.subjectId);
+                        const gapB = getEffectivePeriodsForAlloc(cls, b) - countCur(b.subjectId);
+                        return gapB - gapA;
+                    });
+                    for (const d of shuffleArray(DAYS)) {
+                        if (countClassUsedSlots() >= slotTarget) break;
+                        for (let idx = 0; idx < 11 && countClassUsedSlots() < slotTarget; idx++) {
+                            if (!isSlotActiveForClass(cls.level, d, idx) || cand[cls.id][d][idx] !== null) continue;
+                            for (const al of sortedFillers) {
+                                const sub = appState.subjects.find(s => s.id === al.subjectId);
+                                const room = sub?.room || '';
+                                if (isFree(cls, d, idx, al.teacherId, al.teacher2Id, room)) {
+                                    cand[cls.id][d][idx] = { subjectId: al.subjectId, teacherId: al.teacherId, teacher2Id: al.teacher2Id || '' };
+                                    markBusy(d, idx, al.teacherId, al.teacher2Id, room);
+                                    placedCount++;
+                                    placedExtra = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (!placedExtra) break;
+                }
+            });
+
             return { schedule: cand, placedCount, totalNeeded, score: placedCount * 100 - (totalNeeded - placedCount) * 500 };
         }
 
@@ -1755,7 +1859,7 @@
             generatorRunCycle++;
             const baseSeed = generatorRunCycle * 100;
             let best = null;
-            for (let i = 0; i < 10; i++) {
+            for (let i = 0; i < 20; i++) {
                 const res = buildCandidateSchedule(baseSeed + i);
                 if (!best || res.score > best.score) best = res;
             }
@@ -1789,6 +1893,14 @@
                             }
                         });
                         const sub = appState.subjects.find(s => s.id === cell.subjectId);
+                        if (sub?.rule === 'before_recess') {
+                            const recessBoundary = cls.level === 'tahap2' ? 5 : 4;
+                            if (day === 'ISNIN') {
+                                issues.push(`Peraturan PJ Dilanggar: ${cls.name} ada ${sub.code} pada hari ISNIN Masa ${idx + 1} (tiada PJ dibenarkan pada hari Isnin).`);
+                            } else if (idx >= recessBoundary) {
+                                issues.push(`Peraturan PJ Dilanggar: ${cls.name} ada ${sub.code} selepas waktu rehat pada ${day} Masa ${idx + 1}.`);
+                            }
+                        }
                         if (sub?.room) {
                             if (roomMap[sub.room]) {
                                 issues.push(`Pertindihan Bilik Khas (${sub.room}) pada ${day} Masa ${idx + 1}: ${roomMap[sub.room]} & ${cls.name}`);
@@ -2099,6 +2211,11 @@
             saveState();
             closeModal('teacher-modal');
             renderTeachersTab();
+            renderClassesTab();
+            if (!document.getElementById('class-modal')?.classList.contains('hidden')) {
+                const cid = document.getElementById('edit-class-id')?.value;
+                if (cid) openClassModal(cid);
+            }
             updateDashboardStats();
             showToast(`Maklumat & agihan mengajar bagi ${shortName} berjaya disimpan!`, 'success');
         }
@@ -2106,12 +2223,25 @@
         function deleteTeacher(tid) {
             appState.teachers = appState.teachers.filter(t => t.id !== tid);
             appState.classes.forEach(cls => {
+                if (cls.classTeacherId === tid) cls.classTeacherId = '';
                 cls.allocations = (cls.allocations || []).filter(al => al.teacherId !== tid);
             });
             saveState();
             renderTeachersTab();
+            renderClassesTab();
             updateDashboardStats();
             showToast('Rekod guru dipadam.', 'info');
+        }
+
+        function deleteTeacherFromClassAlloc(btn) {
+            const row = btn.closest('.c-alloc-row');
+            const tid = row?.querySelector('.c-alloc-t1')?.value;
+            if (!tid) return showToast('Sila pilih guru pada baris ini terlebih dahulu.', 'error');
+            const tObj = appState.teachers.find(t => t.id === tid);
+            deleteTeacher(tid);
+            const cid = document.getElementById('edit-class-id')?.value;
+            if (cid) openClassModal(cid);
+            showToast(`Guru ${tObj?.shortName || ''} telah dipadam daripada sistem.`, 'info');
         }
 
         function exportTeachersExcel() {
@@ -2253,21 +2383,22 @@
             const list = document.getElementById('class-allocations-list');
             if (!list) return;
             const row = document.createElement('div');
-            row.className = 'grid grid-cols-12 gap-2 items-center c-alloc-row';
+            row.className = 'grid grid-cols-12 gap-1.5 items-center c-alloc-row';
             row.innerHTML = `
-                <select class="col-span-3 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold c-alloc-sub">
+                <select class="col-span-2 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-bold c-alloc-sub">
                     ${appState.subjects.map(s => `<option value="${s.id}" ${al?.subjectId === s.id ? 'selected' : ''}>${s.code}</option>`).join('')}
                 </select>
-                <select class="col-span-4 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold c-alloc-t1">
+                <select class="col-span-4 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-bold c-alloc-t1">
                     <option value="">-- Guru Utama --</option>
                     ${appState.teachers.map(t => `<option value="${t.id}" ${al?.teacherId === t.id ? 'selected' : ''}>${t.shortName}</option>`).join('')}
                 </select>
-                <select class="col-span-3 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold c-alloc-t2">
+                <select class="col-span-3 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-bold c-alloc-t2">
                     <option value="">-- Guru 2 --</option>
                     ${appState.teachers.map(t => `<option value="${t.id}" ${al?.teacher2Id === t.id ? 'selected' : ''}>${t.shortName}</option>`).join('')}
                 </select>
                 <input type="number" min="1" max="15" value="${al?.periods || 2}" class="col-span-1 bg-slate-50 border border-slate-300 rounded-lg px-1 py-1.5 text-xs font-bold text-center c-alloc-per">
-                <button type="button" onclick="this.parentElement.remove()" class="col-span-1 text-rose-600 font-extrabold text-xs">✕</button>
+                <button type="button" onclick="deleteTeacherFromClassAlloc(this)" title="Padam Guru Terpilih dari Sistem" class="col-span-1 text-amber-700 hover:bg-amber-100 rounded-lg py-1 font-bold text-xs">🗑</button>
+                <button type="button" onclick="this.parentElement.remove()" title="Buang Baris Subjek" class="col-span-1 text-rose-600 hover:bg-rose-50 rounded-lg py-1 font-extrabold text-xs">✕</button>
             `;
             list.appendChild(row);
         }
@@ -2405,13 +2536,28 @@
             reader.readAsText(file);
         }
         function exportStandaloneAppHTML() {
-            const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            saveEmbeddedStateHTML();
+        }
+        function saveEmbeddedStateHTML() {
+            // Simpan sebarang perubahan terkini dalam medan Tetapan terlebih dahulu
+            saveSettings();
+            const encodedState = JSON.stringify(appState).replace(/<\/script>/gi, '<\\/script>');
+            const markerId = 'id="schedulix-embedded-state"';
+            let docHtml = document.documentElement.outerHTML;
+
+            // Buang skrip data lama jika ada sebelum menyematkan versi terkini
+            docHtml = docHtml.replace(/<script id="schedulix-embedded-state">[\s\S]*?<\/script>/gi, '');
+            const stateScript = `<script id="schedulix-embedded-state">window.__SCHEDULIX_EMBEDDED_STATE__ = ${encodedState};<\/script>\n</body>`;
+            docHtml = docHtml.replace(/<\/body>/i, stateScript);
+
+            const blob = new Blob(['<!DOCTYPE html>\n' + docHtml], { type: 'text/html;charset=utf-8' });
             const a = document.createElement('a');
+            const safeCode = (appState.settings?.schoolCode || 'JBA0010').replace(/[^a-zA-Z0-9_-]/g, '');
+            const dateStamp = new Date().toISOString().slice(0, 10);
             a.href = URL.createObjectURL(blob);
-            a.download = `SCHEDULIX_Offline_${appState.settings?.schoolCode || 'JBA0010'}.html`;
+            a.download = `SCHEDULIX_${safeCode}_Jadual_Terkini_${dateStamp}.html`;
             a.click();
-            showToast('Fail aplikasi offline (.HTML) berjaya dimuat turun.', 'success');
+            showToast('Fail HTML lengkap dengan jadual terkini berjaya disimpan!', 'success');
         }
         function resetToDemoData() {
             appState = getInitialData();
@@ -2420,7 +2566,12 @@
         }
 
         function initApp() {
-            loadState();
+            if (window.__SCHEDULIX_EMBEDDED_STATE__) {
+                appState = window.__SCHEDULIX_EMBEDDED_STATE__;
+                saveState();
+            } else {
+                loadState();
+            }
             if (!appState.schedule || Object.keys(appState.schedule).length < 10) {
                 appState.schedule = buildCandidateSchedule(0).schedule;
                 saveState();
